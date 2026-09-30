@@ -8,13 +8,12 @@ What each release shipped, and what is being built now. This page matches our tr
 - **Codex needing you.** Codex sessions on the hub's machine can show Needs you, through a small Codex hook. This is new and not yet tried with a real Codex; see [Known limits](Known-limits).
 - **Codex from other machines.** Connected machines send their Codex sessions to the hub's Archive and Trends, not only their Claude ones.
 - **A note when a new version is out**, which you can turn off.
-- **Checked on every change.** Each pull request runs the tests, a code style check and a compiler warning check on Linux and macOS. Each release builds its Linux downloads on real Intel and ARM machines and checks that each one starts.
+- **Checked on every change.** Each pull request runs the tests, a code style check and a compiler warning check on Linux and macOS, and a security scan of the code (Sobelow). The libraries VitalAIze uses are updated weekly. Each release builds its Linux downloads on real Intel and ARM machines and checks that each one starts.
 - **A safety fix for 0.2.0 on Linux.** Every copy of the 0.2.0 Linux download had the same built-in secret for remote control, so a board started by hand (not with `systemd.sh`) let anyone on your network who also had the download run commands on your machine. 0.3.0 turns remote control off unless you ask for it by setting `RELEASE_DISTRIBUTION`; if you do, also set `RELEASE_COOKIE` to a secret of your own.
 
 Still being built before 0.3.0 is tagged:
 
 - **Safer uploads to the hub:** a key per machine, a size limit on uploads, and no key sent in plain text on the network.
-- **A security scan of the code** on every pull request, and weekly updates of the libraries VitalAIze uses.
 - **A fix for a test that fails at random**, so the checks on each pull request can be trusted.
 - **This wiki.**
 

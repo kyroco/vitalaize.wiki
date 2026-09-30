@@ -33,6 +33,20 @@ mix test --warnings-as-errors
 
 `mix format` fixes the style for you.
 
+## Security scan (Sobelow)
+
+CI runs Sobelow, a security scanner for Phoenix apps, on every pull request, and fails on anything it finds at medium confidence or above. Run it yourself before you push:
+
+```
+mix sobelow --config
+```
+
+That reads its settings from `.sobelow-conf` at the repo root. CI does not read that file: it passes the same settings itself (the `SOBELOW` line in `.github/workflows/ci.yml`), so a pull request cannot turn the check off. A finding that is not a real problem is skipped in both places, with a one-line comment saying why. `# sobelow_skip` comments in the code are ignored. Findings on main also show under the repo's Security tab.
+
+## Dependency updates
+
+Once a week, Dependabot opens one pull request for newer Elixir packages and one for newer versions of the actions CI uses. They go through the same checks as any other pull request.
+
 ## Pull requests
 
 - Keep each pull request to one change, and say in its description what problem it solves and how you checked it.

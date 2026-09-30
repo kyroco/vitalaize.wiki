@@ -1,0 +1,1 @@
+Kyroco VitalAIze · [Home](Home) · [Ask a question](https://github.com/kyroco/vitalaize/discussions/categories/q-a) · [Suggest an idea](https://github.com/kyroco/vitalaize/discussions/categories/ideas)

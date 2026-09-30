@@ -3,22 +3,21 @@ VitalAIze has two kinds of machine. The **hub** runs the board: it reads its own
 ## The machines
 
 ```mermaid
-flowchart LR
+flowchart TB
   subgraph home["Your network"]
-    hub["Hub<br/>the board, port 4747<br/>SQLite database"]
-    mac["Collector Mac<br/>Claude and Codex hooks"]
-    linux["Collector Linux machine<br/>Claude and Codex hooks"]
+    mac["Collector Mac"]
+    linux["Collector Linux machine"]
+    hub["Hub: the board and its database"]
     ipad["iPad or any browser"]
   end
-  mac -- "sessions when a turn ends<br/>and waits as they start (http)" --> hub
-  linux -- "sessions when a turn ends<br/>and waits as they start (http)" --> hub
-  hub -. "announces itself on the network" .-> mac
-  hub -- "the live board" --> ipad
-  hub -- "runs, merge queue, pull requests<br/>every 30 seconds, through gh" --> github["GitHub"]
-  hub -- "new version check, once a day" --> github
-  hub -- "is dev awake, does prod run<br/>dev's build, through aws" --> aws["AWS<br/>read-only profiles"]
-  hub -- "health checks, every minute" --> nr["New Relic"]
-  hub -- "Needs you alerts" --> alerts["Messages, Slack,<br/>ntfy, Pushover"]
+  mac -- "sessions and waits" --> hub
+  linux -- "sessions and waits" --> hub
+  hub -. "announces itself" .-> mac
+  hub -- "live board" --> ipad
+  hub -- "gh" --> github["GitHub"]
+  hub -- "aws" --> aws["AWS"]
+  hub -- "NerdGraph" --> nr["New Relic"]
+  hub -- "alerts" --> alerts["Messages, Slack, ntfy, Pushover"]
 ```
 
 - **Hub to iPad.** The board is a live web page on port 4747. Only what changed is sent to the screen. With a `token` set, each device needs it once (see [Settings](Settings)).

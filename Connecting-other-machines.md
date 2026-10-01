@@ -1,55 +1,58 @@
-You can run Claude Code and Codex on several machines and see them on one board. The machine that runs the board is the **hub**. Each other machine is a **collector**: it sends its sessions to the hub for the Archive and Trends, and tells the hub the moment one of its Claude sessions starts waiting on you, so the hub's board shows Needs you and sends your [alerts](Alerts). See [How it works](How-it-works) for the whole picture.
+You can run Claude Code and Codex on several machines and see them all on one board. The machine that runs the board is the **hub**. Each other machine is a **collector**: it watches its own sessions and streams what the board needs to the hub, over an encrypted link. Its sessions get live cards on the hub's board, show Needs you and send your [alerts](Alerts), and are saved for the Archive and Trends. See [How it works](How-it-works) for the whole picture.
 
-Before you connect a machine, read [Known limits](Known-limits): sessions cross your network unencrypted, so connect machines only on a network you trust.
+This page describes version 0.3.0, which is being finished. The exact install and setup steps are added here when it is released. In 0.2.0, machines connect with the Connect command on the hub's Settings page instead.
 
 ## What a collector sends
 
-- Each session's whole transcript (what you typed, what the agent replied and ran), and its helper agents' transcripts, when a turn ends and when the session closes. At most once a minute per session.
-- For Claude, the moment a session starts waiting on you (a permission prompt, a question, or a form from an MCP server), what it asks, and the moment it stops waiting.
+Numbers, short names and a few short lines of text: tokens and cost, the model, tool names, the session's title, folder, git branch and repository, the first and the latest prompt clipped short, and whether the session is working, idle or waiting on you.
 
-The hub saves the transcripts in its database under that machine's name. A collector's Claude session shows on the hub's Agents tab only while it waits on you; the rest of its history shows in the Archive and Trends.
+It never sends the agent's replies, what tools were given or returned, the commands a session ran, or the names and contents of your files. [How it works](How-it-works#what-crosses-the-network-and-what-never-does) has the full list.
 
-## A Mac with the app
+## Before you start
 
-1. Install VitalAIze on the other Mac from the [latest release](https://github.com/kyroco/vitalaize/releases/latest), as the [README](https://github.com/kyroco/vitalaize#install-on-a-mac) says.
-2. When it asks what this Mac does, pick **Collector only**.
-3. It finds hubs on your network by itself. Pick yours, and paste the hub's key: on the hub, open Settings, go to **Connect another Mac** and tap **Show key**.
-4. Click **Connect this Mac**.
-5. If this Mac has Codex, open Codex, type `/hooks` and trust the two `wallboard-upload.sh` hooks. Codex runs a new hook only once you trust it.
+- **The hub must take collectors.** This is off until you turn it on: `link: %{enabled: true}` in the hub's `settings.exs` (see [Settings](Settings#collectors)). It also needs the archive on, which it is by default.
+- **Two ports on the hub.** A new machine asks to connect on the board's port (4747), and then streams on the link's port (4748). If the hub has a firewall, allow both.
+- **Same network.** The hub and its collectors are meant to sit on one network you trust, such as your home or office.
 
-If the Mac app cannot find the hub, check that the hub announces itself (`archive.advertise`, on by default; on a Linux hub it needs `avahi-utils`), or type the hub's address.
+## Connect a machine
 
-## Any Mac or Linux machine, with the Connect command
+<picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-pairing-dark.png"><img src="images/diagram-pairing-light.png" alt="Pairing in four steps: the new machine asks the hub to connect, both show the same six-digit code, you approve it in the hub's mailbox, the hub gives the machine a certificate, and the machine starts streaming." width="900"></picture>
 
-On the hub, open **Settings** and find **Connect another Mac**. It shows one command:
+1. **On the new machine, start pairing.** It looks for a hub on your network for a few seconds. If it finds none, or more than one, give it the hub's address, like `192.168.1.20`.
+2. **It shows a six-digit code**, like `482-913`, and says: "Open the mailbox on the hub's board and approve this code. It matches only this machine and expires in 10 minutes."
+3. **On the hub's board, open the mailbox**, the envelope button at the top. It holds one item: "A new machine wants to connect", with the machine's name and the code it shows. Tap **Approve** only if the code matches what the machine shows. **Refuse** turns it away.
+4. **The machine saves its certificate and starts streaming.** Within a few seconds its sessions show on the board.
 
-![The Connect another Mac section of the Settings page, key hidden](images/connect.jpg)
+Nothing is typed or pasted between the machines. The code is what proves that the machine asking is the one in front of you. If a code shows on a machine but never appears in your hub's mailbox, that machine is talking to something else: stop there.
 
-Tap **Show key**, copy the whole command, and run it once in Terminal on the other machine:
+### Who can approve
 
-```
-curl -fsS -H "Authorization: Bearer <the hub's key>" http://<the hub's address>:4747/ingest/install.sh | sh
-```
+- **With no board password**, only a browser on the hub's own machine can approve, refuse or disconnect. Anyone else who opens the board can see the mailbox, but its buttons are off.
+- **With a board password** (`token`), any device that opened the board with the current password can.
 
-It saves a small script, `wallboard-upload.sh`, in that machine's Claude folder, and adds hooks to its Claude settings, backing them up first (as `settings.json.before-wallboard`). The hooks send the session when a turn ends and when it closes, and report waits as they start and end. They run in the background, so Claude never waits on them.
+### Limits
 
-- **Claude folders.** It hooks up `~/.claude`, or the folder in `CLAUDE_CONFIG_DIR`. If you use more than one Claude folder, run it once for each, with `CLAUDE_CONFIG_DIR` set to that folder.
-- **Codex.** When the machine has Codex (`~/.codex`, or the folder in `CODEX_HOME`), it hooks that up too, with two hooks in Codex's `hooks.json`. Afterwards, open Codex on that machine, type `/hooks` and trust the two `wallboard-upload.sh` hooks. Codex skips a new or changed hook until you do.
-- **What it needs.** `curl`, and `python3` on Linux. To notice a prompt you approved, denied or closed with Esc as it happens, it also needs `claude` and `perl` on the PATH. Without them, a card can say Needs you until the session's next step.
-- **The hub's address.** The command carries the address other machines use to reach the hub. If it is wrong (a hub with several network cards, say), set **Address other Macs use** on the hub's Settings page, then copy the command again.
+- A code is good for 10 minutes. After that, start again for a new one.
+- A machine that stops asking (you closed its window, say) leaves the mailbox after about a minute.
+- The mailbox holds 5 requests at once, and one for each machine name.
+- A machine's name can use letters, numbers, spaces, dots, `-` and `_`, 63 at most, and cannot be the hub's own name.
 
-## After an upgrade
+## Connected machines
 
-On a machine connected by VitalAIze 0.2.0 or earlier, run the Connect command once more to add the newer hooks, or on a Mac with the app, open VitalAIze and run its setup again.
+The hub's Settings page lists **Connected machines**: each machine's name, its system, when it was last seen, how many sessions it has had in the last 10 minutes, and the folders it watches. The hub itself is the first row.
 
-## A new key
+**Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again.
 
-**Make a new key** on the hub's Settings page replaces the key. Every connected machine then stops sending until you run the new Connect command on it. Do this if the key may have leaked.
+## Pairing a machine again
 
-## Which machines have sent
+Pair a machine again under the same name and the hub makes it a new certificate and cancels the old one. The mailbox item says so before you approve: "A machine named … is connected already; approving this one disconnects it." Use this when a machine was rebuilt, or when you think its certificate was copied.
 
-The hub's Settings page lists **Saved sessions by Mac**: each machine's name, how many sessions it has sent, and when it was last active.
+## When the hub is away
 
-## Stop sending
+A collector keeps what it has not sent on its own disk and keeps trying, up to a minute apart. When the hub is back it carries on from where the hub left off. On the board, that machine's cards are marked stale in the meantime.
 
-On a Mac with the app, open VitalAIze and remove it. Elsewhere, restore the backup of the Claude settings (`settings.json.before-wallboard`) and Codex hooks (`hooks.json.before-wallboard`), or delete the entries that run `wallboard-upload.sh`, and delete the script.
+## What this does not protect against
+
+- **A fake hub from the very start.** If something on your network answers a new machine before your hub does, that machine can pair with it and stream to it. Your check is the mailbox: the code must show up there.
+- **Someone who controls the hub's machine**, or who holds the board password. They can approve machines.
+- **People on your network can fill the mailbox's five places** for a while, which delays a real pairing. They cannot approve anything.

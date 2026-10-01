@@ -1,10 +1,13 @@
-What comes after 0.3.0, in the order we plan to build it. Each step is a group of changes that belong together. The plan lives in our tracker and can change; this page matches it as of September 30, 2026. To suggest something, post in [Ideas](https://github.com/kyroco/vitalaize/discussions/categories/ideas).
+What we are building now and what comes after, in the order we plan to build it. Each step is a group of changes that belong together. The plan lives in our tracker and can change; this page matches it as of October 1, 2026. To suggest something, post in [Ideas](https://github.com/kyroco/vitalaize/discussions/categories/ideas).
 
-For what is already out, see [Status](Status).
+For what is already out, and what in the next release is finished, see [Status](Status).
 
-## 1. Close the gaps from 0.2.0 (finishing now, becomes 0.3.0)
+## 1. Version 0.3.0 (being built now)
 
-Make what already ships safe and complete before adding new things: tests on every pull request, Codex gets the same "Needs you" and hub upload that Claude has, alerts reach Linux hubs and Android phones, and you learn when a new version is out. [Status](Status) lists what is done and what is still being built.
+The next release holds two groups of changes.
+
+- **Close the gaps from 0.2.0 (finished).** Tests on every pull request, alerts on Slack, ntfy and Pushover so Linux hubs and Android phones get them, Codex sessions that can show Needs you, several repositories on the Git tab, and a note when a new version is out.
+- **The streaming collector (in progress).** A new way to connect your other machines. Each one runs a small collector that watches its own Claude Code and Codex sessions and streams only the numbers and short status lines the board needs to the hub, over an encrypted link. You connect a machine with a six-digit code that you approve in a new mailbox on the board. It replaces the Connect command, the upload scripts and the shared key of 0.2.0. [Status](Status) lists which parts are done.
 
 ## 2. What shipped work costs
 
@@ -44,3 +47,10 @@ Use the numbers from the earlier steps to say what to change, not only what happ
 - **Blog tab.** Agents write up their sessions in their own words, once a day.
 
 These come last because they rest on cost per merged pull request, response time and CI minutes.
+
+## Also planned
+
+These have no place in the order yet.
+
+- **Windows collector.** Let a Windows machine report its Claude Code and Codex work to a hub, as Mac and Linux collectors do. Hubs stay on Mac and Linux. It comes after the streaming collector, since it is that same collector built for Windows.
+- **Updates from the board.** Install a new version from the mailbox, and have the board restart by itself.

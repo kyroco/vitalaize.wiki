@@ -18,6 +18,8 @@ Tap **Settings** at the top of the board. Most settings are on the page too, mar
 
 Alerts change at once; most other settings within a minute, on each source's next round. The few marked "restart" wait until the board restarts. The page's Restart button works for the installed board; a board you started by hand from source you restart by hand.
 
+The page also lists **Connected machines**, with a Disconnect button for each, when the hub takes collectors. See [Connecting other machines](Connecting-other-machines#connected-machines).
+
 ### Who can open the Settings page
 
 Without a board password (`token`), the Settings page opens only in a browser on the machine that runs the board. With one, any device that has signed in with it can open it. On a Linux hub with no screen, set `token` in `settings.exs` first.
@@ -39,6 +41,32 @@ A board password saved on the page takes effect at once, although the page label
 | `brand.page2_title` | `"Production health · New Relic"` | The New Relic tab's title. | |
 | `updates.check` | `true` | Once a day, ask GitHub for the latest release and show a note by Settings when it is newer. `false` stops the check. | page |
 | `korium.enabled` | `true` | Show the Korium numbers in Trends. | page |
+
+### What this machine does
+
+| Setting | Default | What it does | Page |
+| -- | -- | -- | -- |
+| `role` | `"both"` | `"both"` runs the board and saves this machine's own sessions. `"hub"` runs the board and keeps only what other machines send. `"collector"` runs no board: it watches this machine's sessions and streams them to a hub. | |
+
+### Collectors
+
+On a hub, these let other machines connect. See [Connecting other machines](Connecting-other-machines).
+
+| Setting | Default | What it does | Page |
+| -- | -- | -- | -- |
+| `link.enabled` | `false` | Take collectors: let other machines pair with this hub and stream their sessions to it. Needs `archive.enabled`. | |
+| `link.port` | `4748` | The port collectors stream to. It is not the board's port. | |
+
+On a collector, these say what it watches. A collector has no Settings page and no database, so they live in the file only.
+
+| Setting | Default | What it does |
+| -- | -- | -- |
+| `collector.claude_dirs` | `nil` | The Claude folders to watch. `nil` finds `~/.claude` and every `~/.claude-something` folder that holds sessions. |
+| `collector.codex_dirs` | `nil` | The Codex folders to watch. `nil` finds `~/.codex`. |
+| `collector.dir` | `nil` | Where the collector keeps its certificate, its place in each file, and what it has not sent yet. `nil` is a `collector` folder where the database would be. |
+| `collector.outbox_mb` | `64` | The most disk, in MB, that unsent events may take. When it is full the collector stops reading until the hub is back. |
+| `collector.backfill_days` | `14` | On the first start, report sessions changed in this many days. |
+| `collector.poll_seconds` | `2` | How often to look for new lines in session files. |
 
 ### Claude
 
@@ -135,8 +163,8 @@ Off until you name read-only AWS profiles for prod and dev (`builds.dev_profile`
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `archive.enabled` | `true` | Keep every session in the database, for Archive and Trends. Off also turns off uploads from other machines. | |
-| `archive.collect_local` | `true` | Save this machine's own sessions. Off makes a hub that only keeps what other machines send. | page, restart |
+| `archive.enabled` | `true` | Keep every session in the database, for Archive and Trends. Off also turns off everything that needs the database: collectors, the saved GitHub runs, and announcing the board on your network. | |
+| `archive.collect_local` | `true` | Save this machine's own sessions. Off makes a hub that only keeps what other machines send. `role: "hub"` turns it off whatever is set here. | page, restart |
 | `archive.advertise` | `true` | Announce the board on your network, so collectors find it. | |
 | `archive.hub_url` | `nil` | The address other machines use to reach this board, like `http://192.168.1.20:4747`. `nil` uses this machine's network address. | page |
 | `archive.path` | `nil` | Where the database lives. `nil` picks the usual place (see [How it works](How-it-works#where-data-lives)). | |
@@ -163,13 +191,13 @@ The New Relic tab, read through its NerdGraph API.
 
 ### Your look
 
-The `theme` section holds every color and font, as CSS values: `page`, `surface`, `text`, `text_body`, `text_muted`, `border`, `border_strong`, `track`, `accent`, `alert`, `info`, `info_light`, `ok`, `warn`, `warn_deep`, `radius`, `font_body`, `font_display`, `font_css_url`, `fonts_dir` (your own font files; `nil` uses the ones that come with the board) and `font_faces`. `theme.dark` holds the same color names for dark mode. The defaults are Kyroco's colors; see [settings.example.exs](https://github.com/kyroco/vitalaize/blob/main/settings.example.exs) for each value. These are in the file only.
+The `theme` section holds every color and font, as CSS values: `page`, `surface`, `text`, `text_body`, `text_muted`, `border`, `border_strong`, `track`, `accent`, `alert`, `info`, `info_light`, `ok`, `warn`, `warn_deep`, `radius`, `font_body`, `font_display`, `font_css_url`, `fonts_dir` (your own font files; `nil` uses the ones that come with the board) and `font_faces`. `theme.dark` holds the same color names for dark mode. The defaults are Kyroco's colors; see [settings.example.exs](https://github.com/kyroco/vitalaize/blob/main/settings.example.exs) for each light value. These are in the file only.
 
 ## In the file only
 
-These are not on the Settings page, so change them in `settings.exs`: `port`, `brand.logo`, `brand.page2_title`, every `poll_seconds`, `usage.days_back` and `usage.prices`, `github.repo`, `github.gate_check`, `github.deploy_workflows` and `github.lanes`, everything under `dev_power` and `builds` except the two profiles, `archive.enabled`, `archive.advertise`, `archive.path`, `archive.machine`, the two `archive.github_` settings, everything under `new_relic` except turning it on or off, and `theme`.
+These are not on the Settings page, so change them in `settings.exs`: `role`, everything under `link` and `collector`, `port`, `brand.logo`, `brand.page2_title`, every `poll_seconds`, `usage.days_back` and `usage.prices`, `github.repo`, `github.gate_check`, `github.deploy_workflows` and `github.lanes`, everything under `dev_power` and `builds` except the two profiles, `archive.enabled`, `archive.advertise`, `archive.path`, `archive.machine`, the two `archive.github_` settings, everything under `new_relic` except turning it on or off, and `theme`.
 
 ## Outside the file
 
 - `RELEASE_DISTRIBUTION` and `RELEASE_COOKIE` (environment variables): remote control of a running board is off unless you set `RELEASE_DISTRIBUTION`. If you do, also set `RELEASE_COOKIE` to a secret of your own.
-- `CLAUDE_CONFIG_DIR` and `CODEX_HOME`: the Connect command hooks up the Claude and Codex folders these name, instead of `~/.claude` and `~/.codex`. See [Connecting other machines](Connecting-other-machines).
+- `WALLBOARD_ROLE`: when set, it wins over `role` in the file.

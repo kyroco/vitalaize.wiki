@@ -5,7 +5,7 @@ Most answers start in the board's log. On a Mac with the app it is `~/Library/Lo
 ## The iPad cannot reach the board
 
 - Check that both are on the same Wi-Fi.
-- Check that the firewall allows incoming connections on the board's port (4747 unless you changed it): on a Mac in System Settings, Network, Firewall; on Linux with ufw, `sudo ufw allow 4747/tcp`.
+- Check that the firewall allows incoming connections on the board's port (4747 unless you changed it): on a Mac in System Settings, Network, Firewall; on Linux with ufw, `sudo ufw allow 4747/tcp`. A hub that takes collectors also needs the link's port open (4748 unless you changed it).
 - Use the address the board printed when it started (VitalAIze shows it on a Mac), not `localhost`.
 
 ## "Add ?token= ..." on the page
@@ -26,35 +26,44 @@ The board's log says which channel failed and why.
 
 - **Messages:** check the phone number, that the Messages app is signed in on the board's Mac, and that macOS allowed the board to control Messages (System Settings, Privacy & Security, Automation). If your number is not on iMessage, set Send as to SMS, and turn on Text Message Forwarding on your iPhone.
 - **Slack, ntfy or Pushover:** check the address, topic or keys, and that the board's machine can reach the internet.
-- **A session on another machine:** check that the machine is connected (it shows under **Saved sessions by Mac** on the Settings page) and was connected by 0.3.0 or later. Run the Connect command once more if in doubt. See [Connecting other machines](Connecting-other-machines).
+- **A session on another machine:** check that the machine is connected: it shows under **Connected machines** on the hub's Settings page, with "Seen now". See [Connecting other machines](Connecting-other-machines).
 - **Codex:** Codex alerts need the Codex hook, trusted in Codex. See the next section.
 
 See [Alerts](Alerts) for the setup of each channel.
 
 ## A Codex session never shows Needs you
 
-- It works only for Codex on the machine that runs the board, not on connected machines yet.
-- The hook must be in `~/.codex/hooks.json` (see [Codex](Codex)).
+- The hook must be in `~/.codex/hooks.json` on the machine where Codex runs (see [Codex](Codex)).
 - **Codex must trust the hook.** Codex skips a new or changed hook until you trust it: open Codex, type `/hooks`, and trust the VitalAIze entries. Do this again after you change `hooks.json`, and after you upgrade VitalAIze, since an upgrade can replace the hook script.
-
-## Codex sessions from another machine never arrive
-
-Codex runs the upload hooks the Connect command added only once you trust them. On that machine, open Codex, type `/hooks` and trust the two `wallboard-upload.sh` hooks.
 
 ## A card says Needs you after I already answered
 
-On a connected machine, check that `claude` and `perl` are on the PATH; without them the card waits for the session's next step. See [Known limits](Known-limits#needs-you) for the other cases.
+See [Known limits](Known-limits#needs-you) for the cases where a Codex card stays longer than it should.
+
+## A machine will not pair
+
+The new machine says why:
+
+- **"No hub found on this network."** Give it the hub's address. Some networks, such as guest Wi-Fi, block the announcements a hub sends. On a Linux hub they need `avahi-utils`, and `archive.advertise` must be on (it is by default).
+- **"That board does not take collectors."** Turn collectors on at the hub: `link: %{enabled: true}` in its `settings.exs`. See [Settings](Settings#collectors).
+- **"Nobody approved the code in time."** A code is good for 10 minutes. Start again for a new one.
+- **"The hub has too many requests waiting, or one from this machine or under its name."** The mailbox holds 5 requests, and one for each name. Wait a minute and try again.
+- **"The hub refused this machine."** Someone tapped Refuse in the mailbox.
+- **The code never shows in the hub's mailbox.** The machine is talking to something that is not your hub. Stop, and give it your hub's address.
+
+## The Approve button is greyed out
+
+With no board password, only a browser on the hub's own machine can approve. Open the board there, at `http://localhost:4747/`, or give the board a password. See [Connecting other machines](Connecting-other-machines#who-can-approve).
+
+## A card is marked stale
+
+The hub has lost the link to that card's machine. The note on the card says since when. Check that the machine is on, awake and on the same network. The card comes back to life by itself when the machine reconnects, and nothing is lost: the machine keeps what it could not send.
 
 ## Sessions from another machine never arrive
 
-- Run the Connect command again on that machine; it prints what it did.
-- Check that the hub's address in the command is one that machine can reach. If not, set **Address other Macs use** on the hub's Settings page and copy the command again.
-- If someone tapped **Make a new key** on the hub, every machine needs the new command.
-- If you use more than one Claude folder on that machine, run the command once for each, with `CLAUDE_CONFIG_DIR` set to that folder.
-
-## The Mac app cannot find the hub
-
-The hub announces itself on your network. On a Linux hub that needs `avahi-utils`. `archive.advertise` must be on (it is by default). Some networks, such as guest Wi-Fi, block these announcements; type the hub's address instead.
+- On the hub's Settings page, look at **Connected machines**. A machine that is listed but "not connected yet" or "Never seen" has paired but is not streaming: check that the collector is running there, and that the hub's firewall allows the link's port (4748).
+- A machine that is not listed has to be paired. See [Connecting other machines](Connecting-other-machines).
+- If someone tapped **Disconnect** for it, pair it again.
 
 ## Costs look wrong
 

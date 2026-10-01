@@ -4,13 +4,13 @@ VitalAIze shows Codex sessions beside Claude ones, marked with Codex's icon. Cod
 
 The board reads the session files in `~/.codex/sessions` on its own machine (change the folders with `codex.dirs`, see [Settings](Settings#codex)). Each Codex session gets a card while it works, and stays for `codex.idle_minutes` (2 hours by default) after its last turn. Its sessions reach the Archive and Trends.
 
-Connected machines send their Codex sessions to the hub too, for the Archive and Trends. See [Connecting other machines](Connecting-other-machines).
+A collector does the same on its own machine and streams its Codex sessions to the hub, where they get cards and reach the Archive and Trends. See [Connecting other machines](Connecting-other-machines).
 
 ## Codex needing you
 
-Codex writes nothing to its session file while it waits on you, so the board needs a small Codex hook to know. This works for Codex sessions on the machine that runs the board. Codex sessions on other machines do not show Needs you yet.
+Codex writes nothing to its session file while it waits on you, so VitalAIze needs a small Codex hook to know. Set it up on each machine where Codex runs: the hub, and any collector.
 
-The board keeps the hook at `~/.codex/vitalaize/hook.sh`, and puts it back if it is deleted or out of date. To turn it on:
+VitalAIze keeps the hook at `~/.codex/vitalaize/hook.sh`, and puts it back if it is deleted or out of date. To turn it on:
 
 1. Add these entries to `~/.codex/hooks.json`, next to any hooks you already have there:
 

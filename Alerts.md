@@ -11,7 +11,7 @@ The Settings page opens only in a browser on the machine that runs the board, un
 ## Messages (Mac only)
 
 1. Sign in to the Messages app on the Mac that runs the board.
-2. Set **Phone number** (`phone`) to your number. The Mac sends an iMessage to it from the Apple ID signed in there.
+2. Set **Phone number (Messages)** (`phone`) to your number. The Mac sends an iMessage to it from the Apple ID signed in there.
 3. The first time an alert goes out, macOS asks whether the board may control Messages. Allow it.
 
 If your number is not on iMessage (Google Voice, for example), set **Send as** (`via`) to SMS. That sends a plain text through your iPhone, and needs Text Message Forwarding on (iPhone Settings, Messages, Text Message Forwarding).
@@ -45,10 +45,8 @@ That text leaves your machines on every channel you turn on. Messages carries it
 ## Which sessions alert
 
 - **Claude sessions on the machine that runs the board.**
-- **Claude sessions on every machine connected to it.** A connected machine tells the hub the moment one of its sessions starts waiting (a permission prompt, a question, or a form from an MCP server). Its card shows Needs you on the hub's board, marked with that machine's name, until the session moves on. The alert waits a few seconds and is skipped if you answer first, and at most 20 go out in 10 minutes. If the hub cannot be reached, the session carries on as usual. A hub that restarts forgets the waits already under way. See [Connecting other machines](Connecting-other-machines).
-- **Codex sessions on the machine that runs the board**, once its Codex hook is set up. See [Codex](Codex).
-
-Codex sessions on other machines reach the hub's Archive and Trends, but do not show Needs you or alert yet.
+- **Claude sessions on every machine connected to it.** The machine's collector reports the moment one of its sessions starts waiting (a permission prompt, a question, or a form from an MCP server). Its card shows Needs you on the hub's board, marked with that machine's name, until the session moves on. The alert waits about 5 seconds and is skipped if you answer first, and at most 20 go out in 10 minutes. See [Connecting other machines](Connecting-other-machines).
+- **Codex sessions**, on the hub or on a connected machine, once the Codex hook is set up on the machine where Codex runs. See [Codex](Codex).
 
 ## If no alert comes
 

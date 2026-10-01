@@ -1,21 +1,34 @@
-What each release shipped, and what is being built now. This page matches our tracker as of September 30, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
+What each release shipped, and what is being built now. This page matches our tracker as of October 1, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
-## 0.3.0 (being finished now)
+## 0.3.0 (being built now)
+
+0.3.0 is not out yet. The latest release is 0.2.0. It holds two groups of changes.
+
+### Close the gaps from 0.2.0 (done)
 
 - **Several repositories.** Follow up to about six at once. The status line adds them up, and the Git tab gives the four busiest a column each and lists the rest below.
 - **Alerts anywhere.** Slack, ntfy (iPhone or Android) and Pushover, besides Messages on a Mac, so a Linux hub can alert you too.
-- **Alerts for your other machines.** A connected machine tells the hub the moment one of its Claude sessions starts waiting on you, so its card shows Needs you on the hub and you get the alert.
-- **Codex needing you.** Codex sessions on the hub's machine can show Needs you, through a small Codex hook. This is new and not yet tried with a real Codex; see [Known limits](Known-limits).
-- **Codex from other machines.** Connected machines send their Codex sessions to the hub's Archive and Trends, not only their Claude ones.
+- **Codex needing you.** Codex sessions can show Needs you, through a small Codex hook. This is new and not yet tried with a real Codex; see [Known limits](Known-limits).
 - **A note when a new version is out**, which you can turn off.
-- **Checked on every change.** Each pull request runs the tests, a code style check and a compiler warning check on Linux and macOS, and a security scan of the code (Sobelow). The libraries VitalAIze uses are updated weekly. Each release builds its Linux downloads on real Intel and ARM machines and checks that each one starts.
+- **Checked on every change.** Each pull request runs the tests, a code style check and a compiler warning check on Linux and macOS, a security scan of the code (Sobelow), and a check of the libraries VitalAIze uses for known security holes. Those libraries are updated weekly. Each release builds its Linux downloads on real Intel and ARM machines and checks that each one starts.
 - **A safety fix for 0.2.0 on Linux.** Every copy of the 0.2.0 Linux download had the same built-in secret for remote control, so a board started by hand (not with `systemd.sh`) let anyone on your network who also had the download run commands on your machine. 0.3.0 turns remote control off unless you ask for it by setting `RELEASE_DISTRIBUTION`; if you do, also set `RELEASE_COOKIE` to a secret of your own.
-
-Still being built before 0.3.0 is tagged:
-
-- **Safer uploads to the hub:** a key per machine, a size limit on uploads, and no key sent in plain text on the network.
-- **A fix for a test that fails at random**, so the checks on each pull request can be trusted.
 - **This wiki.**
+
+### The streaming collector (in progress)
+
+A new way to connect your other machines, which replaces the Connect command, the upload scripts and the shared key of 0.2.0. See [How it works](How-it-works).
+
+| Part | State |
+| -- | -- |
+| What a collector may send: the messages, and the filter that decides what crosses the network | Done |
+| The encrypted link between a collector and the hub, with a certificate for each machine and calm reconnects | Done |
+| Collector mode: a small, always-running collector that watches its own machine | Done |
+| Pairing by code, the mailbox on the board, and the connected machines list | Done |
+| The hub shows other machines' sessions live and saves them in the archive | In progress |
+| The mailbox asks to track a repository when a machine works in one the Git tab does not follow | In progress |
+| Settings in the Mac app and in a setup command in the terminal, which restart only what changed | In progress |
+| Take out the upload scripts and the shared key, and move machines connected the old way across | Not started |
+| The README, this wiki and a test guide for the new collector | In progress |
 
 ## 0.2.0: Linux (September 29, 2026)
 

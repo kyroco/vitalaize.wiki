@@ -23,7 +23,7 @@ To build the Mac app and its installer yourself: `macos/build.sh`. With an Apple
 
 ## Checks before you push
 
-GitHub runs these on Linux and macOS for every pull request, and fails on bad code style or any compiler warning. Run the same ones first:
+GitHub runs these on Linux and macOS for every pull request and every push to main, and fails on bad code style or any compiler warning. Run the same ones first:
 
 ```
 mix format --check-formatted
@@ -33,6 +33,25 @@ mix test --warnings-as-errors
 
 `mix format` fixes the style for you.
 
+## Dependency audit
+
+CI also checks the packages VitalAIze uses. It fails when `mix.lock` is out of date, and when a package has a known security hole or was retired by its author. Run the same two commands first (they need Hex 2.5 or newer):
+
+```
+mix deps.get --check-locked
+mix hex.audit
+```
+
+## Changing the collector's messages
+
+The messages a collector sends the hub are defined in `priv/protos/collector.proto`. The Elixir code built from that file is saved in the repo, so a plain build needs nothing extra. If you change the file, install `protoc`, then build the code again and format it:
+
+```
+mix escript.install hex protobuf 0.17.0
+protoc --elixir_out=plugins=grpc:lib -I priv/protos collector.proto
+mix format
+```
+
 ## Security scan (Sobelow)
 
 CI runs Sobelow, a security scanner for Phoenix apps, on every pull request, and fails on anything it finds at medium confidence or above. Run it yourself before you push:
@@ -41,7 +60,7 @@ CI runs Sobelow, a security scanner for Phoenix apps, on every pull request, and
 mix sobelow --config
 ```
 
-That reads its settings from `.sobelow-conf` at the repo root. CI does not read that file: it passes the same settings itself (the `SOBELOW` line in `.github/workflows/ci.yml`), so a pull request cannot turn the check off. A finding that is not a real problem is skipped in both places, with a one-line comment saying why. `# sobelow_skip` comments in the code are ignored. Findings on main also show under the repo's Security tab.
+That reads its settings from `.sobelow-conf` at the repo root. CI does not read that file: it passes the same settings itself (the `SOBELOW` line in `.github/workflows/ci.yml`), so a pull request cannot turn the check off. A finding that is not a real problem is skipped in both places, with a one-line comment saying why. `# sobelow_skip` comments in the code are ignored. Findings on main, and on pull requests from a branch of this repo, also show under the repo's Security tab.
 
 ## Dependency updates
 

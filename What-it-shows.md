@@ -8,7 +8,11 @@ Main, the merge queue, what is running, failures in the last day, and your dev a
 
 One card per Claude Code or Codex session, on the machine that runs the board and on every machine connected to it, marked with that tool's icon and the repository it works in. Each card says whether the session is working (green), idle, or needs you (orange), plus how full its context is, its model and effort, lines added and removed, its helper agents, and its cost (Claude) or tokens and plan use (Codex).
 
-A session on one of your other machines carries that machine's name. If the hub loses the link to a machine, its cards stay with their last status, marked stale with a dashed border, until the machine is back. See [Connecting other machines](Connecting-other-machines).
+A session on one of your other machines carries that machine's name. If the hub loses the link to a machine, its cards stay with their last status, marked stale with a dashed border, until the machine is back.
+
+![A card from another machine, marked stale since the hub lost its link](images/card-stale.png)
+
+See [Connecting other machines](Connecting-other-machines).
 
 ## Needs you
 
@@ -16,7 +20,14 @@ When a session stops to ask you something, a banner runs across the screen and i
 
 ## Mailbox
 
-The envelope button at the top opens the mailbox: the few things the board needs you to decide. Today that is a new machine asking to connect, with the code it shows and Approve and Refuse. A number on the button says how many are waiting. Anyone who can open the board can read the mailbox. Deciding needs a browser on the hub's own machine, or the board password. See [Connecting other machines](Connecting-other-machines).
+The envelope button by the clock opens the mailbox: the few things the board needs you to decide. A number on the button says how many are waiting.
+
+- **A new machine wants to connect.** It shows the machine's name and the code that machine shows, with Approve and Refuse. See [Connecting other machines](Connecting-other-machines).
+- **Track a new repo?** When someone works in a GitHub repository the Git tab does not follow, on the hub or on a connected machine, the mailbox asks once for that repository. **Track** adds it to the board's list and the Git tab picks it up. **Ignore** is remembered, so it never asks about that repository again. If the hub's GitHub login cannot see the repository, the item says so and offers only Ignore. The repositories you ignored are listed on the board's Settings page, each with **Ask again**.
+
+![The mailbox asking whether to track a repository someone is working in](images/mailbox-repo.png)
+
+Anyone who can open the board can read the mailbox. Deciding needs a browser on the hub's own machine, or the board password.
 
 ## Git tab
 

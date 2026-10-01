@@ -1,7 +1,5 @@
 VitalAIze has two kinds of machine. The **hub** runs the board: it reads its own sessions, asks GitHub and your other services for news, keeps everything in a small database, and serves the page your iPad shows. A **collector** is one of your other machines: it runs no board. It watches its own Claude Code and Codex sessions and streams what the board needs to the hub. One machine can be both, which is the usual setup for your main Mac.
 
-This page describes version 0.3.0, which is being finished. [Status](Status) says which parts are done.
-
 ## The machines
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-machines-dark.png"><img src="images/diagram-machines-light.png" alt="Collectors on your network stream filtered events to the hub over an encrypted link. The hub serves the board to an iPad, asks GitHub, AWS and New Relic for news, and sends alerts." width="900"></picture>

@@ -1,6 +1,6 @@
 You can run Claude Code and Codex on several machines and see them all on one board. The machine that runs the board is the **hub**. Each other machine is a **collector**: it watches its own sessions and streams what the board needs to the hub, over an encrypted link. Its sessions get live cards on the hub's board, show Needs you and send your [alerts](Alerts), and are saved for the Archive and Trends. See [How it works](How-it-works) for the whole picture.
 
-This page describes version 0.3.0, which is being finished. The exact install and setup steps are added here when it is released. In 0.2.0, machines connect with the Connect command on the hub's Settings page instead.
+This page describes version 0.3.0. If a machine of yours was connected by 0.2.0, see [Upgrading from 0.2.0](#upgrading-from-020) below.
 
 ## What a collector sends
 
@@ -8,9 +8,11 @@ Numbers, short names and a few short lines of text: tokens and cost, the model, 
 
 It never sends the agent's replies, what tools were given or returned, the commands a session ran, or the names and contents of your files. [How it works](How-it-works#what-crosses-the-network-and-what-never-does) has the full list.
 
+To try all of this step by step, with what you should see at each step and where to look when you do not, follow the [test guide](https://github.com/kyroco/vitalaize/blob/main/docs/test-guide.md).
+
 ## Before you start
 
-- **The hub must take collectors.** This is off until you turn it on: `link: %{enabled: true}` in the hub's `settings.exs` (see [Settings](Settings#collectors)). It also needs the archive on, which it is by default.
+- **The hub must take collectors.** This is off until you turn it on. On the hub, open the VitalAIze app and click **Settings** (on Linux, run `bin/vitalaize setup`), and turn on **Take collectors** under **Collectors on other machines**. The board restarts. See [Settings](Settings#collectors).
 - **Two ports on the hub.** A new machine asks to connect on the board's port (4747), and then streams on the link's port (4748). If the hub has a firewall, allow both.
 - **Same network.** The hub and its collectors are meant to sit on one network you trust, such as your home or office.
 
@@ -18,9 +20,19 @@ It never sends the agent's replies, what tools were given or returned, the comma
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-pairing-dark.png"><img src="images/diagram-pairing-light.png" alt="Pairing in four steps: the new machine asks the hub to connect, both show the same six-digit code, you approve it in the hub's mailbox, the hub gives the machine a certificate, and the machine starts streaming." width="900"></picture>
 
-1. **On the new machine, start pairing.** It looks for a hub on your network for a few seconds. If it finds none, or more than one, give it the hub's address, like `192.168.1.20`.
+1. **On the new machine, install VitalAIze as a collector.** On a Mac, open the app and pick **Collector only** (the first picture below); on its **Your hub** page pick the hub, then click **Start the collector and pair**. On Linux, run `bin/vitalaize setup` and answer `collector`. Either looks for a hub on your network for a few seconds. If it finds none, or more than one, give it the hub's address, like `192.168.1.20`. The [README](https://github.com/kyroco/vitalaize#readme) has the install steps.
 2. **It shows a six-digit code**, like `482-913`, and says: "Open the mailbox on the hub's board and approve this code. It matches only this machine and expires in 10 minutes."
+
+   ![The Mac app showing a pairing code and waiting for the hub to approve](images/mac-pair-code.jpg)
+
+   On Linux, or in a terminal on a Mac, the same thing looks like this:
+
+   ![vitalaize setup in a terminal: it asks what the machine does, shows a code, and says when the hub approved](images/setup-terminal.png)
+
 3. **On the hub's board, open the mailbox**, the envelope button at the top. It holds one item: "A new machine wants to connect", with the machine's name and the code it shows. Tap **Approve** only if the code matches what the machine shows. **Refuse** turns it away.
+
+   ![The mailbox on the board: a new machine wants to connect, with its code and the Approve and Refuse buttons](images/mailbox-pairing.png)
+
 4. **The machine saves its certificate and starts streaming.** Within a few seconds its sessions show on the board.
 
 Nothing is typed or pasted between the machines. The code is what proves that the machine asking is the one in front of you. If a code shows on a machine but never appears in your hub's mailbox, that machine is talking to something else: stop there.
@@ -37,11 +49,17 @@ Nothing is typed or pasted between the machines. The code is what proves that th
 - The mailbox holds 5 requests at once, and one for each machine name.
 - A machine's name can use letters, numbers, spaces, dots, `-` and `_`, 63 at most, and cannot be the hub's own name.
 
+The Mac app's first step, where you say what the Mac does:
+
+![The Mac app's first setup step: Hub and collector, Hub only, or Collector only](images/mac-role.jpg)
+
 ## Connected machines
 
 The hub's Settings page lists **Connected machines**: each machine's name, its system, when it was last seen, how many sessions it has had in the last 10 minutes, and the folders it watches. The hub itself is the first row.
 
-**Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again.
+![The Connected machines list: the hub first, then a connected machine with a Disconnect button](images/connected-machines.png)
+
+**Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again: **Pair with a hub…** in the app, or `bin/vitalaize setup` on Linux.
 
 ## Pairing a machine again
 
@@ -50,6 +68,19 @@ Pair a machine again under the same name and the hub makes it a new certificate 
 ## When the hub is away
 
 A collector keeps what it has not sent on its own disk and keeps trying, up to a minute apart. When the hub is back it carries on from where the hub left off. On the board, that machine's cards are marked stale in the meantime.
+
+## Upgrading from 0.2.0
+
+In 0.2.0 a machine was connected with the Connect command from the hub's Settings page, which added upload hooks to its Claude and Codex settings and gave it the hub's key. 0.3.0 has none of that: no Connect command, no upload scripts, no key.
+
+- **A 0.3.0 hub refuses the old uploads.** A machine still on the old hooks gets the answer "This hub no longer takes uploads from the old collector (VitalAIze 0.2.0)", and its sessions stop arriving until you move it across.
+- **To move a machine across,** install 0.3.0 on it as a collector, as above. Setup takes VitalAIze's old hooks out of that machine's Claude and Codex settings and deletes the old upload script. It leaves every other hook as it was, and keeps a copy of each file it changes beside it, such as `settings.json.before-collector`.
+- **Sessions the hub saved before stay** in the Archive and Trends, and a session counts once.
+- **On a Mac that had an older install**, opening the new app repairs what the older one left behind, says what it did, and keeps a copy of each file it changed in a `backups` folder beside the database.
+
+## Taking VitalAIze off a machine
+
+On a Mac, open VitalAIze and click **Remove VitalAIze…**. On Linux, run `bin/vitalaize remove`. Either stops VitalAIze, takes it out of what starts at login, deletes the machine's certificate for its hub, and takes out any upload hooks an earlier version added, keeping a copy of each hooks file it edits beside it (`settings.json.before-collector`). Settings and saved sessions stay unless you ask the Mac app to delete them too.
 
 ## What this does not protect against
 

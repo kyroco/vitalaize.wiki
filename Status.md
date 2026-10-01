@@ -24,11 +24,13 @@ A new way to connect your other machines, which replaces the Connect command, th
 | The encrypted link between a collector and the hub, with a certificate for each machine and calm reconnects | Done |
 | Collector mode: a small, always-running collector that watches its own machine | Done |
 | Pairing by code, the mailbox on the board, and the connected machines list | Done |
-| The hub shows other machines' sessions live and saves them in the archive | In progress |
-| The mailbox asks to track a repository when a machine works in one the Git tab does not follow | In progress |
-| Settings in the Mac app and in a setup command in the terminal, which restart only what changed | In progress |
-| Take out the upload scripts and the shared key, and move machines connected the old way across | Not started |
+| The hub shows other machines' sessions live and saves them in the archive | Done |
+| The mailbox asks to track a repository when a machine works in one the Git tab does not follow | Done |
+| Settings in the Mac app and in `vitalaize setup` in a terminal, which restart only what changed | Done |
+| The upload scripts and the shared key are gone, and setup moves a machine connected the old way across | Done |
+| Every screen and button of the Mac app tried, and what broke fixed | Done |
 | The README, this wiki and a test guide for the new collector | In progress |
+| A fix for a second repository that shows an empty runs chart on the Git tab | In progress |
 
 ## 0.2.0: Linux (September 29, 2026)
 

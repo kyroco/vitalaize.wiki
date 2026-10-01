@@ -1,4 +1,4 @@
-What VitalAIze does not do yet, and where it can be wrong. This page describes version 0.3.0, which is being finished; see [Status](Status).
+What VitalAIze does not do yet, and where it can be wrong. This page describes version 0.3.0; see [Status](Status).
 
 ## Your network and your data
 
@@ -32,5 +32,6 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 ## Costs and limits
 
 - **Costs are list prices.** Claude costs use the API list prices in `usage.prices`. On a Claude plan your bill is different; read the dollars as a measure of work.
+- **A second repository can show an empty runs chart and "Main Unknown"** on the Git tab when its workflow files are named differently from the first repository's. This is being fixed.
 - **About six repositories.** Past that, the board may run out of GitHub calls. See [How it works](How-it-works#githubs-call-limit).
 - **Messages alerts need a Mac.** On Linux, use Slack, ntfy or Pushover.

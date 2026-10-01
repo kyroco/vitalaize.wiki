@@ -1,6 +1,10 @@
-Everything specific to you lives in one file, `settings.exs`. Anything you leave out uses its default, so you only write the parts that differ. The file in the repo, [settings.example.exs](https://github.com/kyroco/vitalaize/blob/main/settings.example.exs), is a good start: copy it to `settings.exs` and change what you need.
+You change settings on the machine that runs VitalAIze: in the VitalAIze app on a Mac (**Settings**), or with `bin/vitalaize setup` in a terminal on a Mac or Linux. Both save to the same file, `settings.json`, so either can change what the other saved. Most changes are in use within a few seconds. A few restart VitalAIze, and only then: what the machine does, the board's port and password, the New Relic page and its key, saving this machine's Claude sessions, taking collectors and their port, and the two AWS profiles.
+
+If you would sooner write a file, everything can also live in `settings.exs`. Anything you leave out uses its default, so you only write the parts that differ. The file in the repo, [settings.example.exs](https://github.com/kyroco/vitalaize/blob/main/settings.example.exs), is a good start: copy it to `settings.exs` and change what you need. What the app or `vitalaize setup` saves goes on top of it.
 
 The file is one Elixir map. Text goes in `"double quotes"`, lists in `[square brackets]`, `nil` means "not set", and every line inside the map ends with a comma.
+
+![Settings in the Mac app: the Board section, with the settings that restart the board marked](images/mac-settings.jpg)
 
 ## Where the file is
 
@@ -10,21 +14,19 @@ The board looks for it in this order:
 2. `settings.exs` in the folder the board was installed to;
 3. `settings.exs` in the folder you started it from.
 
-The Mac app writes its own `settings.exs` next to its database (see [How it works](How-it-works#where-data-lives)); open VitalAIze and change the setup there, or use the Settings page.
+The Mac app keeps `settings.exs` and `settings.json` next to its database (see [How it works](How-it-works#where-data-lives)). On Linux, `settings.json` is in the folder you unpacked.
 
-## The Settings page
+## The Settings page on the board
 
-Tap **Settings** at the top of the board. Most settings are on the page too, marked "page" below. A value saved on the page wins over the file. An empty field is saved too, and turns that setting off: clearing Phone number stops texts even when `settings.exs` has a phone. To go back to the file's value, type it into the field.
+Tap **Settings** at the top of the board. It shows every setting and its value, with secrets as dots, but it cannot change them: it says "Settings are shown here and changed on this machine: open the VitalAIze app, or run `vitalaize setup` in a terminal." The "page" marks in the tables below mean a setting is shown there and can be changed in the app or with `vitalaize setup`; the rest are in `settings.exs` only.
 
-Alerts change at once; most other settings within a minute, on each source's next round. The few marked "restart" wait until the board restarts. The page's Restart button works for the installed board; a board you started by hand from source you restart by hand.
-
-The page also lists **Connected machines**, with a Disconnect button for each, when the hub takes collectors. See [Connecting other machines](Connecting-other-machines#connected-machines).
+The page also lists **Connected machines**, with a Disconnect button for each, when the hub takes collectors, and the repositories you chose to ignore in the mailbox, each with **Ask again**. See [Connecting other machines](Connecting-other-machines#connected-machines).
 
 ### Who can open the Settings page
 
 Without a board password (`token`), the Settings page opens only in a browser on the machine that runs the board. With one, any device that has signed in with it can open it. On a Linux hub with no screen, set `token` in `settings.exs` first.
 
-A board password saved on the page takes effect at once, although the page labels it "after restart": every device then needs the new one. Restarting the board later signs every device out once more, because the key that signs the board's cookie comes from the password.
+Changing the board password restarts the board, and every device then needs the new one once, because the key that signs the board's cookie comes from the password.
 
 ## Every setting
 
@@ -32,7 +34,7 @@ A board password saved on the page takes effect at once, although the page label
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `port` | `4747` | The port the board listens on: `http://<this machine's address>:<port>/`. | |
+| `port` | `4747` | The port the board listens on: `http://<this machine's address>:<port>/`. | page, restart |
 | `token` | `nil` | The board password. With none, anyone on your network can open the board. With one, the first visit from each device needs `/?token=<your token>` at the end of the address; after that the browser remembers it. Make one with `openssl rand -hex 16`. | page |
 | `rotate_seconds` | `30` | Seconds before the board turns to the next tab. `0` stops it. | page |
 | `timezone` | `"America/New_York"` | The time zone for every time on the board. | page |
@@ -46,7 +48,7 @@ A board password saved on the page takes effect at once, although the page label
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `role` | `"both"` | `"both"` runs the board and saves this machine's own sessions. `"hub"` runs the board and keeps only what other machines send. `"collector"` runs no board: it watches this machine's sessions and streams them to a hub. | |
+| `role` | `"both"` | `"both"` runs the board and saves this machine's own sessions. `"hub"` runs the board and keeps only what other machines send. `"collector"` runs no board: it watches this machine's sessions and streams them to a hub. | page, restart |
 
 ### Collectors
 
@@ -54,10 +56,10 @@ On a hub, these let other machines connect. See [Connecting other machines](Conn
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `link.enabled` | `false` | Take collectors: let other machines pair with this hub and stream their sessions to it. Needs `archive.enabled`. | |
-| `link.port` | `4748` | The port collectors stream to. It is not the board's port. | |
+| `link.enabled` | `false` | Take collectors: let other machines pair with this hub and stream their sessions to it. Needs `archive.enabled`. | page, restart |
+| `link.port` | `4748` | The port collectors stream to. It is not the board's port. | page, restart |
 
-On a collector, these say what it watches. A collector has no Settings page and no database, so they live in the file only.
+On a collector, these say what it watches. A collector has no board, so change the first two in the app or with `vitalaize setup`; the rest are in `settings.exs` only.
 
 | Setting | Default | What it does |
 | -- | -- | -- |
@@ -166,7 +168,6 @@ Off until you name read-only AWS profiles for prod and dev (`builds.dev_profile`
 | `archive.enabled` | `true` | Keep every session in the database, for Archive and Trends. Off also turns off everything that needs the database: collectors, the saved GitHub runs, and announcing the board on your network. | |
 | `archive.collect_local` | `true` | Save this machine's own sessions. Off makes a hub that only keeps what other machines send. `role: "hub"` turns it off whatever is set here. | page, restart |
 | `archive.advertise` | `true` | Announce the board on your network, so collectors find it. | |
-| `archive.hub_url` | `nil` | The address other machines use to reach this board, like `http://192.168.1.20:4747`. `nil` uses this machine's network address. | page |
 | `archive.path` | `nil` | Where the database lives. `nil` picks the usual place (see [How it works](How-it-works#where-data-lives)). | |
 | `archive.machine` | `nil` | This machine's name in the database. `nil` uses its network name. | |
 | `archive.backfill_days` | `14` | Days of sessions to save on the first start. | page |
@@ -195,7 +196,7 @@ The `theme` section holds every color and font, as CSS values: `page`, `surface`
 
 ## In the file only
 
-These are not on the Settings page, so change them in `settings.exs`: `role`, everything under `link` and `collector`, `port`, `brand.logo`, `brand.page2_title`, every `poll_seconds`, `usage.days_back` and `usage.prices`, `github.repo`, `github.gate_check`, `github.deploy_workflows` and `github.lanes`, everything under `dev_power` and `builds` except the two profiles, `archive.enabled`, `archive.advertise`, `archive.path`, `archive.machine`, the two `archive.github_` settings, everything under `new_relic` except turning it on or off, and `theme`.
+These are not in the app or `vitalaize setup`, so change them in `settings.exs`: `brand.logo`, `brand.page2_title`, every `poll_seconds`, `usage.days_back` and `usage.prices`, `github.repo`, `github.gate_check`, `github.deploy_workflows` and `github.lanes`, everything under `dev_power` and `builds` except the two profiles, `archive.enabled`, `archive.advertise`, `archive.path`, `archive.machine`, the two `archive.github_` settings, `new_relic.checks` and `new_relic.slots`, `collector.dir`, `collector.outbox_mb` and `collector.backfill_days`, and `theme`.
 
 ## Outside the file
 

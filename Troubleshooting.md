@@ -45,7 +45,7 @@ See [Known limits](Known-limits#needs-you) for the cases where a Codex card stay
 The new machine says why:
 
 - **"No hub found on this network."** Give it the hub's address. Some networks, such as guest Wi-Fi, block the announcements a hub sends. On a Linux hub they need `avahi-utils`, and `archive.advertise` must be on (it is by default).
-- **"That board does not take collectors."** Turn collectors on at the hub: `link: %{enabled: true}` in its `settings.exs`. See [Settings](Settings#collectors).
+- **"That board does not take collectors."** On the hub, open its settings (the VitalAIze app, or `bin/vitalaize setup`), turn on **Take collectors**, and ask again. See [Settings](Settings#collectors).
 - **"Nobody approved the code in time."** A code is good for 10 minutes. Start again for a new one.
 - **"The hub has too many requests waiting, or one from this machine or under its name."** The mailbox holds 5 requests, and one for each name. Wait a minute and try again.
 - **"The hub refused this machine."** Someone tapped Refuse in the mailbox.

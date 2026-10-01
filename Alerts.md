@@ -2,11 +2,7 @@ Once each time a session starts waiting on you, the board sends an alert on ever
 
 ## Where to set them
 
-On the board, tap **Settings** and fill in the Alerts section, then tap Save. Changes take effect at once. You can also set them in the `alerts` section of `settings.exs` (see [Settings](Settings)). A value saved on the page wins over the file, and so does an empty field: clearing one on the page turns that channel off even when the file sets it.
-
-![The Alerts section of the Settings page, with sample values](images/settings-alerts.jpg)
-
-The Settings page opens only in a browser on the machine that runs the board, unless you set a board password. See [Settings](Settings#who-can-open-the-settings-page).
+On the machine that runs the board, open the VitalAIze app, click **Settings** and fill in the Alerts section, then click Save. On Linux, run `bin/vitalaize setup` and pick Alerts. Changes are in use within a few seconds. You can also set them in the `alerts` section of `settings.exs` (see [Settings](Settings)); what the app or `vitalaize setup` saves goes on top of the file.
 
 ## Messages (Mac only)
 

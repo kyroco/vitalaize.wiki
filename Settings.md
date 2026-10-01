@@ -35,7 +35,7 @@ Changing the board password restarts the board, and every device then needs the 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
 | `port` | `4747` | The port the board listens on: `http://<this machine's address>:<port>/`. | page, restart |
-| `token` | `nil` | The board password. With none, anyone on your network can open the board. With one, the first visit from each device needs `/?token=<your token>` at the end of the address; after that the browser remembers it. Make one with `openssl rand -hex 16`. | page |
+| `token` | `nil` | The board password. With none, anyone on your network can open the board. With one, the first visit from each device needs `/?token=<your token>` at the end of the address; after that the browser remembers it. Make one with `openssl rand -hex 16`. | page, restart |
 | `rotate_seconds` | `30` | Seconds before the board turns to the next tab. `0` stops it. | page |
 | `timezone` | `"America/New_York"` | The time zone for every time on the board. | page |
 | `brand.name` | `"Kyroco"` | The name in the header. | page |
@@ -183,9 +183,9 @@ The New Relic tab, read through its NerdGraph API.
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
 | `new_relic.enabled` | `true` | `false` removes the tab: the board never asks 1Password or New Relic for anything. | page, restart |
-| `new_relic.api_key_ref` | `nil` | Where your New Relic User API key (it starts with `NRAK-`) lives in 1Password, like `"op://Private/New Relic/credential"`. The board runs `op read` with it once at start and keeps the key in memory only. | |
-| `new_relic.account_id` | `nil` | Your New Relic account number. | |
-| `new_relic.region` | `"us"` | `"us"` or `"eu"`. | |
+| `new_relic.api_key_ref` | `nil` | Where your New Relic User API key (it starts with `NRAK-`) lives in 1Password, like `"op://Private/New Relic/credential"`. The board runs `op read` with it once at start and keeps the key in memory only. | page, restart |
+| `new_relic.account_id` | `nil` | Your New Relic account number. | page |
+| `new_relic.region` | `"us"` | `"us"` or `"eu"`. | page |
 | `new_relic.poll_seconds` | `60` | How often to check. | |
 | `new_relic.checks` | `[]` | The checks to show. The first is the big one; the rest fill the "More checks" row. Each is `%{name: "Heartbeat", monitor: "Name of the synthetic monitor"}` or `%{name: "Errors today", nrql: "SELECT count(*) FROM TransactionError SINCE today", unit: ""}`. | |
 | `new_relic.slots` | `3` | How many spaces the "More checks" row has, filled or empty. | |

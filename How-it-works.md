@@ -31,8 +31,9 @@ Every line passes through one filter before it can leave the machine. Nothing el
 
 **Sent to the hub:**
 
+- About the machine, once each time it connects: its name, its system, the collector's version, and the paths of the Claude and Codex folders it watches.
 - Numbers and times: tokens, cost, context size, how many prompts and turns, lines added and removed, how many tool calls failed.
-- Short names: the model, its effort, the tool names a session used, the name of your login.
+- Short names: the model, its effort, the Claude Code or Codex version, what started the session, the tool names a session used, the name of your login.
 - The session's title, its folder, its git branch, its GitHub repository as `owner/name`, and links to its pull requests.
 - The first prompt and the latest prompt, clipped: 300 characters for Claude, 500 for Codex. The latest prompt changes as you work, so over a live session the start of each prompt is sent once.
 - Whether the session is working, idle or waiting on you, and what kind of wait it is.
@@ -57,7 +58,7 @@ The hub saves what arrives in its database and shows it:
 
 - **A live card** on the Agents tab while the session works, idles or waits, marked with that machine's name.
 - **The Archive and Trends**, saved every few seconds while the session runs. A session counts once, however it reached the hub.
-- If a machine's link closes, its cards stay with their last status and are marked stale, with a dashed border and a note that says since when. They come back to life when the machine reconnects. The hub takes a card down when the collector says the session ended, or a day after the link closed.
+- If a machine's link closes, or the machine says nothing for 90 seconds, its cards stay with their last status and are marked stale, with a dashed border and a note that says since when. They come back to life when the machine reconnects. The hub takes a card down when the collector says the session ended, or a day after the link closed.
 
 On the hub's own machine nothing is streamed. The board reads the sessions directly:
 
@@ -70,7 +71,7 @@ A hub session is saved in the archive once it has been quiet for `archive.settle
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-pairing-dark.png"><img src="images/diagram-pairing-light.png" alt="Pairing in four steps: the new machine asks the hub to connect, both show the same six-digit code, you approve it in the hub's mailbox, the hub gives the machine a certificate, and the machine starts streaming." width="900"></picture>
 
-A new machine shows a six-digit code. The same code appears in the mailbox on the hub's board, and you approve it there. The hub then makes a certificate for that machine. Nothing is typed or pasted between the machines. [Connecting other machines](Connecting-other-machines) has the steps and the limits.
+A new machine shows a six-digit code. The same code appears in the mailbox on the hub's board, and you approve it there. The hub then makes a certificate for that machine. There is no key to copy between the machines. [Connecting other machines](Connecting-other-machines) has the steps and the limits.
 
 ## One alert's path
 

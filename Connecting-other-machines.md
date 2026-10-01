@@ -20,17 +20,17 @@ To try all of this step by step, with what you should see at each step and where
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-pairing-dark.png"><img src="images/diagram-pairing-light.png" alt="Pairing in four steps: the new machine asks the hub to connect, both show the same six-digit code, you approve it in the hub's mailbox, the hub gives the machine a certificate, and the machine starts streaming." width="900"></picture>
 
-1. **On the new machine, install VitalAIze as a collector.** On a Mac, open the app and pick **Collector only**; on its **Your hub** page pick the hub, then click **Start the collector and pair**. On Linux, run `bin/vitalaize setup` and answer `collector`. Either looks for a hub on your network for a few seconds. If it finds none, or more than one, give it the hub's address, like `192.168.1.20`. The [README](https://github.com/kyroco/vitalaize#readme) has the install steps.
+1. **On the new machine, install VitalAIze as a collector.** On a Mac, open the app and pick **Collector only**; on its **Your hub** page pick the hub, click **Continue**, then **Start the collector and pair** on the last step. On Linux, run `bin/vitalaize setup` and answer `collector`. Either looks for a hub on your network for a few seconds (on Linux that needs `avahi-utils` on the new machine). If it finds none, or more than one, give it the hub's address, like `192.168.1.20`. The [README](https://github.com/kyroco/vitalaize#readme) has the install steps.
 
    <img src="images/mac-role.jpg" alt="The Mac app's first setup step: Hub and collector, Hub only, or Collector only" width="560">
 
-2. **It shows a six-digit code**, like `482-913`, and says: "Open the mailbox on the hub's board and approve this code. It matches only this machine and expires in 10 minutes."
+2. **It shows a six-digit code**, like `482-913`, and tells you to open the mailbox on the hub's board and approve it there. The code matches only this machine and expires in 10 minutes.
 
    <img src="images/mac-pair-code.jpg" alt="The Mac app showing a pairing code and waiting for the hub to approve" width="560">
 
    On Linux, or in a terminal on a Mac, the same thing looks like this:
 
-   <img src="images/setup-terminal.png" alt="vitalaize setup in a terminal: it asks what the machine does, shows a code, and says when the hub approved" width="700">
+   <img src="images/setup-terminal.png" alt="vitalaize setup in a terminal, with made-up names: it asks what the machine does, shows a code, and says when the hub approved" width="700">
 
 3. **On the hub's board, open the mailbox**, the envelope button at the top. It holds one item: "A new machine wants to connect", with the machine's name and the code it shows. Tap **Approve** only if the code matches what the machine shows. **Refuse** turns it away.
 
@@ -38,7 +38,7 @@ To try all of this step by step, with what you should see at each step and where
 
 4. **The machine saves its certificate and starts streaming.** Within a few seconds its sessions show on the board.
 
-Nothing is typed or pasted between the machines. The code is what proves that the machine asking is the one in front of you. If a code shows on a machine but never appears in your hub's mailbox, that machine is talking to something else: stop there.
+There is no key to copy between the machines; at most you type the hub's address. The code is what proves that the machine asking is the one in front of you. If a code shows on a machine but never appears in your hub's mailbox, that machine is talking to something else: stop there.
 
 ### Who can approve
 
@@ -58,7 +58,7 @@ The hub's Settings page lists **Connected machines**: each machine's name, its s
 
 ![The Connected machines list: the hub first, then a connected machine with a Disconnect button](images/connected-machines.png)
 
-**Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again: **Pair with a hub…** in the app, or `bin/vitalaize setup` on Linux.
+**Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again: **Pair again…** in the app. On Linux, run `bin/vitalaize setup` and type the hub's address when it asks for one; pressing Enter there keeps the pairing the hub took away.
 
 ## Pairing a machine again
 

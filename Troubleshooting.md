@@ -10,7 +10,7 @@ Most answers start in the board's log. On a Mac with the app it is `~/Library/Lo
 
 ## "Add ?token= ..." on the page
 
-You set a board password (`token`), and the address is missing it or has a different one. Add `/?token=<your token>` to the end of the address once; after that the browser remembers it. A board password changed on the Settings page, or a restart after one was changed, signs every device out, so each needs the new one once.
+You set a board password (`token`), and the address is missing it or has a different one. Add `/?token=<your token>` to the end of the address once; after that the browser remembers it. Changing the board password signs every device out, so each needs the new one once.
 
 ## The Settings page will not open
 
@@ -48,7 +48,7 @@ The new machine says why:
 - **"That board does not take collectors."** On the hub, open its settings (the VitalAIze app, or `bin/vitalaize setup`), turn on **Take collectors**, and ask again. See [Settings](Settings#collectors).
 - **"Nobody approved the code in time."** A code is good for 10 minutes. Start again for a new one.
 - **"The hub has too many requests waiting, or one from this machine or under its name."** The mailbox holds 5 requests, and one for each name. Wait a minute and try again.
-- **"The hub refused this machine."** Someone tapped Refuse in the mailbox.
+- **"The hub's owner refused this machine."** Someone tapped Refuse in the mailbox.
 - **The code never shows in the hub's mailbox.** The machine is talking to something that is not your hub. Stop, and give it your hub's address.
 
 ## The Approve button is greyed out

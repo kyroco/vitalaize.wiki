@@ -20,10 +20,13 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 
 - **Codex "Needs you" has not yet been seen working with a real Codex.** It may mark a card wrongly or send a wrong alert. You can help check it with the [payload recorder](Codex#help-us-check-it-the-payload-recorder).
 - **A Codex card can clear too early.** If Codex runs other commands at the same time as the one waiting on you, the first of those to finish clears the card although Codex still waits.
+- **A chat the Codex app copied in can be saved as a Codex session.** A copy of a Claude session the board already reads is left out, so it is not counted twice. A copy of anything else is saved in the Archive as a Codex session, with one token total and no split by kind.
 - **Codex Needs you takes a one-time step.** VitalAIze puts its one small Codex hook on the machine by itself, but you add it to Codex's `hooks.json` and trust it in Codex, once on each machine where Codex runs. See [Codex](Codex).
 
 ## Other machines
 
+- **Not yet tried by us between two real machines on a network.** The collector, pairing and the link were tested on one Mac and by the automated tests on Linux and macOS. If something breaks between your machines, tell us in [Issues](https://github.com/kyroco/vitalaize/issues).
+- **A machine you disconnect while it is off or out of reach never learns it.** When it comes back, the hub turns it away, but the machine only sees a failed connection: it keeps trying, and its app says the hub is not answering. Pair it again. See [Troubleshooting](Troubleshooting#a-collector-says-the-hub-is-not-answering-but-the-hub-is-up).
 - **A card from another machine shows a little less.** It has no list of changed files, and its cost is worked out on that machine with that machine's prices.
 - **A machine that goes quiet.** When a machine's link closes, its cards stay, marked stale, for a day. The hub never guesses that a session ended; only its collector says so.
 - **Hubs and collectors run on Mac and Linux.** A Windows collector is on the [Roadmap](Roadmap).
@@ -32,6 +35,11 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 ## Costs and limits
 
 - **Costs are list prices.** Claude costs use the API list prices in `usage.prices`. On a Claude plan your bill is different; read the dollars as a measure of work.
-- **A second repository can show an empty runs chart and "Main Unknown"** on the Git tab when its workflow files are named differently from the first repository's. This is being fixed.
+- **Dev and Prod follow the first repository only.** Each repository shows its own runs and its own Main on the Git tab, but the two deploy tiles in the status line are the first one's.
 - **About six repositories.** Past that, the board may run out of GitHub calls. See [How it works](How-it-works#githubs-call-limit).
 - **Messages alerts need a Mac.** On Linux, use Slack, ntfy or Pushover.
+
+## New Relic
+
+- **The key can only come from 1Password.** You give the board the place of your New Relic key in 1Password (`new_relic.api_key_ref`), and it reads it with the `op` command. There is no field to type the key into yet. That is planned for 0.3.1.
+- **The checks are set in `settings.exs` only.** The app and `vitalaize setup` have no place for them yet, so the New Relic tab stays empty until you write `new_relic.checks` in the file. See [Settings](Settings#new-relic).

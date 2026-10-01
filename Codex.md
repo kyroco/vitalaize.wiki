@@ -6,6 +6,16 @@ The board reads the session files in `~/.codex/sessions` on its own machine (cha
 
 A collector does the same on its own machine and streams its Codex sessions to the hub, where they get cards and reach the Archive and Trends. See [Connecting other machines](Connecting-other-machines).
 
+A Codex card and its saved session show the last 8 characters of the session's id. Codex ids start with the time, so the first 8 are the same for sessions made close together.
+
+## Chats the Codex app copied in
+
+The Codex app can copy in chats from another tool, such as your Claude Code sessions. Each copy becomes a Codex session file, written all at once, that nobody is running.
+
+- **No card.** A copy gets no card on the Agents tab. Once someone carries the chat on in Codex, it is a session like any other and gets one.
+- **Not saved twice.** When a copy comes from a Claude session in a folder the board (or the collector) already reads, it is not saved or sent: that session is saved from its own file, with its real tokens and cost. The board knows this from the list Codex keeps of what it copied, `external_agent_session_imports.json` in the Codex folder.
+- **Its dates are the conversation's.** A copy that is saved shows when the chat happened, not when it was copied.
+
 ## Needs you: one small hook
 
 VitalAIze uses one Codex hook, for one thing: to know that Codex is waiting on you. Codex writes nothing to its session file while it waits, so there is no other way to tell. Nothing else in VitalAIze needs a hook, and this one sends nothing anywhere: it only leaves a note in `~/.codex/vitalaize` on the same machine, which the board or the collector there reads.

@@ -7,7 +7,7 @@ VitalAIze has two kinds of machine. The **hub** runs the board: it reads its own
 - **Hub to iPad.** The board is a live web page on port 4747. Only what changed is sent to the screen. With a `token` set, each device needs it once (see [Settings](Settings)).
 - **Collectors to hub.** Each collector keeps one encrypted link open to the hub, on the hub's port 4748. Both ends prove who they are with certificates: the hub made one for each machine when you connected it. A machine without a valid certificate cannot connect at all. See [Connecting other machines](Connecting-other-machines).
 - **Finding the hub.** The hub announces itself on your network (with `dns-sd` on a Mac, and `avahi-publish-service` on Linux when `avahi-utils` is installed). A new machine looks for it for a few seconds when you connect it. If it finds none, you type the hub's address.
-- **GitHub.** Through the `gh` command, signed in as you. The board reads each repository's runs, merge queue and pull requests every 30 seconds, and deploy workflows every 2 minutes. The archive saves finished runs and their jobs every 5 minutes. Once a day the board also asks GitHub for the latest VitalAIze release.
+- **GitHub.** Through the `gh` command, signed in as you. The board reads each repository's runs, merge queue and pull requests every 30 seconds, and its list of workflow files and its deploy workflows every 2 minutes. A deploy file a repository does not have is not asked for. The archive saves finished runs and their jobs every 5 minutes. Once a day the board also asks GitHub for the latest VitalAIze release.
 - **AWS (optional).** Through the `aws` command with read-only profiles: whether dev's database and services are awake, and whether prod runs the same build as dev. The reads only look at settings, so they never wake a sleeping dev.
 - **New Relic (optional).** Its NerdGraph API. The key is read from 1Password with `op read` once at start, and kept in memory only.
 - **Alerts.** See [Alerts](Alerts).
@@ -20,8 +20,8 @@ Collectors only talk to the hub. Only the hub talks to the outside.
 
 A collector adds nothing to Claude Code or Codex. It reads what they already write:
 
-- **Claude:** the session files in each Claude folder (`~/.claude`, and any `~/.claude-something` folder that holds sessions), and `claude agents --json` every 5 seconds, which says which sessions are working, idle or waiting.
-- **Codex:** the session files in `~/.codex/sessions`, and the notes the Codex hook leaves when a session waits on you (see [Codex](Codex)).
+- **Claude:** the session files in each Claude folder (`~/.claude`, and any `~/.claude-something` folder that holds sessions), and `claude agents --json` every 5 seconds, which says which sessions are working, idle or waiting. A background session that ended or was stopped can stay in that list for hours; one with no process, no status and no question waiting is left out.
+- **Codex:** the session files in `~/.codex/sessions`, and the notes the Codex hook leaves when a session waits on you (see [Codex](Codex)). A chat the Codex app copied in from a Claude session watched here is not sent a second time.
 
 It looks for new lines every 2 seconds. The first time it starts, it reports sessions from the last 14 days.
 

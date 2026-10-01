@@ -4,6 +4,8 @@ Across the top, always in view: a status line for all your repositories, then th
 
 Main, the merge queue, what is running, failures in the last day, and your dev and prod deploys. With several repositories it adds them up: Main says "3 of 6 green" and names the red one. Dev and Prod follow the first repository in your list.
 
+Main is the latest finished run of a repository's gate workflow. A repository that names no gate workflow, or names one it does not have, gets Main from the runs its pushes to main started: red when the newest run of any of those workflows failed, green when all passed. When Main is not known, the line says why for each repository: "no gate run today" or "no push to main ran today".
+
 ## Agents tab
 
 One card per Claude Code or Codex session, on the machine that runs the board and on every machine connected to it, marked with that tool's icon and the repository it works in. Each card says whether the session is working (green), idle, or needs you (orange), plus how full its context is, its model and effort, lines added and removed, its helper agents, and its cost (Claude) or tokens and plan use (Codex).
@@ -13,6 +15,11 @@ A session on one of your other machines carries that machine's name. If the hub 
 <img src="images/card-stale.png" alt="A card from another machine, marked stale since the hub lost its link" width="318">
 
 See [Connecting other machines](Connecting-other-machines).
+
+Two things get no card, because nobody is running them:
+
+- **A background Claude session that ended or was stopped.** Claude Code can keep listing it for hours; the board shows a session only while it has a process, a status, or a question waiting on you.
+- **A chat the Codex app copied in from another tool.** It gets a card once someone carries it on in Codex. See [Codex](Codex#chats-the-codex-app-copied-in).
 
 ## Needs you
 
@@ -34,6 +41,8 @@ Anyone who can open the board can read the mailbox. Deciding needs a browser on 
 A column per repository, up to four across: its main, what is running, recent runs and a timeline of the last 6 hours. With more than four, the busiest get the columns (anything running or failed first, then the most recent run), and the rest sit below as one line each, under Quiet repos, until they run or go red.
 
 ![The Git tab: four busy repositories in columns, two quiet ones below](images/git.jpg)
+
+Each repository shows its own workflows. Its timeline has one row for each workflow that ran in the last 6 hours, up to six rows: the rows you named for it first, then every other workflow that ran, the latest first, under its own name. Past six it says how many more workflows ran, and when nothing ran it says "No runs in the last 6 hours". A repository can have its own gate, dev and prod workflows; see [Settings](Settings#github).
 
 Tap a repository, in a column or a quiet line, for its details: every workflow's recent runs, its merge queue, its failures in the last day and its open pull requests.
 

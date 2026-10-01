@@ -65,6 +65,18 @@ The hub has lost the link to that card's machine. The note on the card says sinc
 - A machine that is not listed has to be paired. See [Connecting other machines](Connecting-other-machines).
 - If someone tapped **Disconnect** for it, pair it again.
 
+## A collector says the hub is not answering, but the hub is up
+
+If you tapped **Disconnect** for that machine on the hub while the machine was off or out of reach, it never heard that it was removed. The hub now turns it away, and all the machine sees is a connection that fails, so it keeps trying. Pair it again: **Pair again…** in the app, or `bin/vitalaize setup` on Linux, typing the hub's address when it asks. A machine that was connected when you tapped Disconnect is told at once, and says the hub removed it.
+
+## Main says Unknown
+
+The status line says why. It says "no gate run today" when the repository's gate workflow has not finished a run on main in the last day. It says "no push to main ran today" for a repository with no gate workflow: nothing a push to main started has finished in the last day. If a repository's gate file has another name than the first repository's, give it its own. See [Settings](Settings#github).
+
+## The New Relic tab is empty
+
+The checks it shows are set in `settings.exs` only (`new_relic.checks`); the app and `vitalaize setup` cannot set them yet. The key must be in 1Password, with the `op` command signed in on the board's machine. See [Settings](Settings#new-relic).
+
 ## Costs look wrong
 
 Costs use the API list prices in `usage.prices`, not what your plan charges. A new model shows $0.00 until it has a price there; see [Settings](Settings#claude).

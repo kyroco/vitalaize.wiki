@@ -109,19 +109,24 @@ Read through the `gh` command, which must be signed in (`gh auth login`).
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `github.repos` | `[]` | The repositories to follow, as `"owner/name"`. Everything else in this section applies to each; an entry can be a map that changes any of it for that one repository (below). Dev and Prod follow the first. Left empty, the board follows `github.repo` alone. | page |
+| `github.repos` | `[]` | The repositories to follow, as `"owner/name"`. The workflow files named in this section (the gate, the deploys and the timeline rows) are the first repository's; another repository names its own (below), or has none. The rest of the section applies to each. Dev and Prod follow the first. Left empty, the board follows `github.repo` alone. | page |
 | `github.repo` | `"your-org/your-repo"` | The one repository to follow when `repos` is empty. Files from before several repositories use this. | |
 | `github.branch` | `"main"` | The main branch. | page |
 | `github.poll_seconds` | `30` | How often to read runs, the merge queue and pull requests. | |
 | `github.deploy_poll_seconds` | `120` | How often to read the deploy workflows. | |
-| `github.gate_workflow` | `"ci.yml"` | The workflow file that gates merges. | page |
+| `github.gate_workflow` | `"ci.yml"` | The first repository's workflow file that gates merges. Its latest finished run says whether main is green. | page |
 | `github.gate_check` | `"ci"` | The check name on pull requests. | |
-| `github.dev_deploy` | `"deploy-staging.yml"` | Your dev deploy workflow file. | page |
-| `github.prod_deploy` | `"deploy-production.yml"` | Your prod deploy workflow file. | page |
-| `github.deploy_workflows` | the two deploy files | Deploy workflows to track even when their last run is days old. | |
-| `github.lanes` | CI, Staging, Production | The rows of the "last 6 hours" timeline, each with a `label` and its `workflows`. | |
+| `github.dev_deploy` | `"deploy-staging.yml"` | The first repository's dev deploy workflow file. | page |
+| `github.prod_deploy` | `"deploy-production.yml"` | The first repository's prod deploy workflow file. | page |
+| `github.deploy_workflows` | the two deploy files | Deploy workflows to track even when their last run is days old. A file the repository does not have is skipped. | |
+| `github.lanes` | CI, Staging, Production | The first rows of the "last 6 hours" timeline, each with a `label` and its `workflows`. A row shows when one of its workflows ran in those hours. Any other workflow that ran gets a row under its own name after these, up to six rows in all. | |
 
-Several repositories, one with its own gate workflow:
+#### A repository with its own workflows
+
+Every repository's timeline shows the workflows that ran in it, whatever they are called, with nothing to set. What a repository other than the first does not get by itself is a gate: with none, its Main comes from the runs its pushes to main started (red when the newest run of any of those workflows failed, green when all passed). To give it a gate or deploy workflows of its own:
+
+- **In the app or `vitalaize setup`**, write them after its name on its line: `acme/mobile gate=build.yml dev=deploy-dev.yml prod=deploy.yml`. Any of the three can be left out. The first repository's line is its name alone, since its workflows are the three fields below the list.
+- **In `settings.exs`**, make its entry a map:
 
 ```elixir
 github: %{
@@ -132,6 +137,8 @@ github: %{
   ]
 }
 ```
+
+A map in the file can also change anything else in this section for that repository, such as `branch` or `lanes`. A gate file the repository does not have counts as no gate.
 
 Each busy repository costs about 600 GitHub calls an hour, and GitHub allows 5,000, so keep it to about six. See [How it works](How-it-works#githubs-call-limit).
 
@@ -178,7 +185,7 @@ Off until you name read-only AWS profiles for prod and dev (`builds.dev_profile`
 
 ### New Relic
 
-The New Relic tab, read through its NerdGraph API.
+The New Relic tab, read through its NerdGraph API. Two limits in 0.3.0: the key can only come from 1Password (there is no field to type it into yet), and the checks are set in `settings.exs` only, so the tab is empty until you write `new_relic.checks` there.
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |

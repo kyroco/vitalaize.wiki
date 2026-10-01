@@ -60,6 +60,8 @@ The hub's Settings page lists **Connected machines**: each machine's name, its s
 
 **Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again: **Pair again…** in the app. On Linux, run `bin/vitalaize setup` and type the hub's address when it asks for one; pressing Enter there keeps the pairing the hub took away.
 
+A machine that is off or out of reach when you tap Disconnect is not told. When it comes back the hub turns it away, and it keeps trying and says the hub is not answering. Pair it again the same way. A machine removed in the moment it connects is told, like one that was connected.
+
 ## Pairing a machine again
 
 Pair a machine again under the same name and the hub makes it a new certificate and cancels the old one. The mailbox item says so before you approve: "A machine named … is connected already; approving this one disconnects it." Use this when a machine was rebuilt, or when you think its certificate was copied.

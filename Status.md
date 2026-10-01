@@ -1,10 +1,14 @@
 What each release shipped, and what is being built now. This page matches our tracker as of October 1, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
-## 0.3.0 (being built now)
+## Being built now
 
-0.3.0 is not out yet. The latest release is 0.2.0. 0.3.0 is step 1 of the [Roadmap](Roadmap) and holds two groups of changes. Step 2 will be 0.4.0. A release made before 0.4.0 is finished will be 0.3.1, then 0.3.2.
+Step 2 of the [Roadmap](Roadmap), which will be 0.4.0: what shipped work costs. Nothing in it is finished yet. A release made before 0.4.0 is finished will be 0.3.1, then 0.3.2. The first thing planned for 0.3.1 is a field to type the New Relic key into, so it no longer has to come from 1Password.
 
-### Close the gaps from 0.2.0 (done)
+## 0.3.0: your other machines, live (October 1, 2026)
+
+The latest release. It is step 1 of the [Roadmap](Roadmap) and holds two groups of changes. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+
+### Close the gaps from 0.2.0
 
 - **Several repositories.** Follow up to about six at once. The status line adds them up, and the Git tab gives the four busiest a column each and lists the rest below.
 - **Alerts anywhere.** Slack, ntfy (iPhone or Android) and Pushover, besides Messages on a Mac, so a Linux hub can alert you too.
@@ -14,23 +18,31 @@ What each release shipped, and what is being built now. This page matches our tr
 - **A safety fix for 0.2.0 on Linux.** Every copy of the 0.2.0 Linux download had the same built-in secret for remote control, so a board started by hand (not with `systemd.sh`) let anyone on your network who also had the download run commands on your machine. 0.3.0 turns remote control off unless you ask for it by setting `RELEASE_DISTRIBUTION`; if you do, also set `RELEASE_COOKIE` to a secret of your own.
 - **This wiki.**
 
-### The streaming collector (in progress)
+### The streaming collector
 
 A new way to connect your other machines, which replaces the Connect command, the upload scripts and the shared key of 0.2.0. See [How it works](How-it-works).
 
-| Part | State |
-| -- | -- |
-| What a collector may send: the messages, and the filter that decides what crosses the network | Done |
-| The encrypted link between a collector and the hub, with a certificate for each machine and calm reconnects | Done |
-| Collector mode: a small, always-running collector that watches its own machine | Done |
-| Pairing by code, the mailbox on the board, and the connected machines list | Done |
-| The hub shows other machines' sessions live and saves them in the archive | Done |
-| The mailbox asks to track a repository when a machine works in one the Git tab does not follow | Done |
-| Settings in the Mac app and in `vitalaize setup` in a terminal, which restart only what changed | Done |
-| The upload scripts and the shared key are gone, and setup moves a machine connected the old way across | Done |
-| Every screen and button of the Mac app tried, and what broke fixed | Done |
-| The README, this wiki and a test guide for the new collector | In progress |
-| A fix for a second repository that shows an empty runs chart on the Git tab | In progress |
+- **What a collector may send**: the messages, and one filter that decides what crosses the network.
+- **An encrypted link** between a collector and the hub, with a certificate for each machine and calm reconnects.
+- **Collector mode**: a small, always-running collector that watches its own machine.
+- **Pairing by code**, the mailbox on the board, and the connected machines list.
+- **Other machines' sessions, live** on the hub's board and saved in its archive.
+- **The mailbox asks to track a repository** when a machine works in one the Git tab does not follow.
+- **Settings in the Mac app and in `vitalaize setup`** in a terminal, which restart only what changed.
+- **The upload scripts and the shared key are gone**, and setup moves a machine connected the old way across.
+- **The README, this wiki and a [test guide](https://github.com/kyroco/vitalaize/blob/main/docs/test-guide.md)** for the new collector.
+
+### Fixed before the release
+
+- **Each repository on the Git tab shows its own workflow runs.** A second repository whose workflow files had other names showed an empty chart and "Main Unknown". A repository can now name its own gate, dev and prod workflows, and one with no gate gets Main from its latest runs on main.
+- **A stopped background session is no longer shown as Working.**
+- **Chats the Codex app copies in** no longer fill the Agents tab with idle cards, and a copy of a Claude session the board already reads is not saved twice. Codex cards show the end of the session's id, which tells sessions apart.
+- **A machine removed in the moment it connects is told so**, and stops trying.
+
+### Not fixed yet
+
+- A machine you disconnect while it is off never learns it, and keeps trying. Pair it again. See [Troubleshooting](Troubleshooting#a-collector-says-the-hub-is-not-answering-but-the-hub-is-up).
+- The collector has not yet been tried by us between two real machines on a network, and Codex "Needs you" not yet with a real Codex. See [Known limits](Known-limits).
 
 ## 0.2.0: Linux (September 29, 2026)
 

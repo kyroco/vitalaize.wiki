@@ -2,7 +2,7 @@ VitalAIze is a wall screen for teams that build software with AI coding agents. 
 
 It runs on your own Mac or Linux machine. Your session data stays on your own machines, apart from the short alert text you choose to send (see [Alerts](Alerts)).
 
-![The Agents tab: Claude and Codex sessions under the status line](images/live.jpg)
+![The Agents tab: Claude and Codex sessions under the status line](images/agents.jpg)
 
 To install it, follow the [README](https://github.com/kyroco/vitalaize#readme). This wiki covers everything else.
 

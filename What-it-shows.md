@@ -52,7 +52,7 @@ When a newer VitalAIze is out, a note next to Settings says "Version 0.4.0 is av
 
 Switch with the button next to Settings. Each device keeps its own choice.
 
-![The Agents tab in dark mode](images/dark.jpg)
+![The Agents tab in dark mode](images/agents-dark.jpg)
 
 ## Costs
 

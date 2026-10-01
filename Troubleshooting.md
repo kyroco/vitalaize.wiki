@@ -27,7 +27,7 @@ The board's log says which channel failed and why.
 - **Messages:** check the phone number, that the Messages app is signed in on the board's Mac, and that macOS allowed the board to control Messages (System Settings, Privacy & Security, Automation). If your number is not on iMessage, set Send as to SMS, and turn on Text Message Forwarding on your iPhone.
 - **Slack, ntfy or Pushover:** check the address, topic or keys, and that the board's machine can reach the internet.
 - **A session on another machine:** check that the machine is connected: it shows under **Connected machines** on the hub's Settings page, with "Seen now". See [Connecting other machines](Connecting-other-machines).
-- **Codex:** Codex alerts need the Codex hook, trusted in Codex. See the next section.
+- **Codex:** Codex alerts need the one-time step on the [Codex](Codex) page. See the next section.
 
 See [Alerts](Alerts) for the setup of each channel.
 

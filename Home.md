@@ -15,7 +15,7 @@ To install it, follow the [README](https://github.com/kyroco/vitalaize#readme). 
 | [Connecting other machines](Connecting-other-machines) | Seeing your other Macs and Linux machines on one board: pairing by code, the mailbox, and the connected machines list |
 | [Settings](Settings) | Every setting in `settings.exs`: what it does and its default |
 | [Alerts](Alerts) | Setting up Messages, Slack, ntfy and Pushover |
-| [Codex](Codex) | Codex sessions, the Codex hook and the `/hooks` trust step |
+| [Codex](Codex) | What the board shows for Codex sessions, and the one-time step that lets them show Needs you |
 | [Known limits](Known-limits) | What VitalAIze does not do yet, and where it can be wrong |
 | [Troubleshooting](Troubleshooting) | Common problems and how to fix them |
 | [Roadmap](Roadmap) | What comes next, in order |

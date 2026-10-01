@@ -6,11 +6,14 @@ The board reads the session files in `~/.codex/sessions` on its own machine (cha
 
 A collector does the same on its own machine and streams its Codex sessions to the hub, where they get cards and reach the Archive and Trends. See [Connecting other machines](Connecting-other-machines).
 
-## Codex needing you
+## Needs you: one small hook
 
-Codex writes nothing to its session file while it waits on you, so VitalAIze needs a small Codex hook to know. Set it up on each machine where Codex runs: the hub, and any collector.
+VitalAIze uses one Codex hook, for one thing: to know that Codex is waiting on you. Codex writes nothing to its session file while it waits, so there is no other way to tell. Nothing else in VitalAIze needs a hook, and this one sends nothing anywhere: it only leaves a note in `~/.codex/vitalaize` on the same machine, which the board or the collector there reads.
 
-VitalAIze keeps the hook at `~/.codex/vitalaize/hook.sh`, and puts it back if it is deleted or out of date. To turn it on:
+Without it, everything else still works. Codex cards just never show Needs you.
+
+- **The script is put there for you.** The board, or the collector on a machine that has no board, keeps it at `~/.codex/vitalaize/hook.sh`, and puts it back if it is deleted or out of date.
+- **You tell Codex about it, once on each machine where Codex runs.** That takes the two steps below.
 
 1. Add these entries to `~/.codex/hooks.json`, next to any hooks you already have there:
 
@@ -28,7 +31,7 @@ VitalAIze keeps the hook at `~/.codex/vitalaize/hook.sh`, and puts it back if it
    }
    ```
 
-2. Open Codex, type `/hooks` and trust them. Codex skips a new or changed hook until you do.
+2. Open Codex, type `/hooks` and trust them. Codex skips a new or changed hook until you do, so do this again after you upgrade VitalAIze if Codex cards stop showing Needs you.
 
 A Codex card then shows **Needs you** (and sends an alert, if [alerts](Alerts) are on) when Codex asks to run something, or, in a session you started yourself in Codex, when a turn ends on a question, meaning the last paragraph of its reply ends in a question mark. It clears when Codex moves on or you reply.
 

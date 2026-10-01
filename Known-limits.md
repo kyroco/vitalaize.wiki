@@ -20,7 +20,7 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 
 - **Codex "Needs you" has not yet been seen working with a real Codex.** It may mark a card wrongly or send a wrong alert. You can help check it with the [payload recorder](Codex#help-us-check-it-the-payload-recorder).
 - **A Codex card can clear too early.** If Codex runs other commands at the same time as the one waiting on you, the first of those to finish clears the card although Codex still waits.
-- **The Codex hook is not added for you.** You add it to `hooks.json` by hand, once, on each machine where Codex should show Needs you. See [Codex](Codex).
+- **Codex Needs you takes a one-time step.** VitalAIze puts its one small Codex hook on the machine by itself, but you add it to Codex's `hooks.json` and trust it in Codex, once on each machine where Codex runs. See [Codex](Codex).
 
 ## Other machines
 

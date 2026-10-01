@@ -2,7 +2,7 @@ What each release shipped, and what is being built now. This page matches our tr
 
 ## 0.3.0 (being built now)
 
-0.3.0 is not out yet. The latest release is 0.2.0. It holds two groups of changes.
+0.3.0 is not out yet. The latest release is 0.2.0. 0.3.0 is step 1 of the [Roadmap](Roadmap) and holds two groups of changes. Step 2 will be 0.4.0. A release made before 0.4.0 is finished will be 0.3.1, then 0.3.2.
 
 ### Close the gaps from 0.2.0 (done)
 

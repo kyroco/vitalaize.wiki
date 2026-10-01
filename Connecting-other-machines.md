@@ -20,18 +20,21 @@ To try all of this step by step, with what you should see at each step and where
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-pairing-dark.png"><img src="images/diagram-pairing-light.png" alt="Pairing in four steps: the new machine asks the hub to connect, both show the same six-digit code, you approve it in the hub's mailbox, the hub gives the machine a certificate, and the machine starts streaming." width="900"></picture>
 
-1. **On the new machine, install VitalAIze as a collector.** On a Mac, open the app and pick **Collector only** (the first picture below); on its **Your hub** page pick the hub, then click **Start the collector and pair**. On Linux, run `bin/vitalaize setup` and answer `collector`. Either looks for a hub on your network for a few seconds. If it finds none, or more than one, give it the hub's address, like `192.168.1.20`. The [README](https://github.com/kyroco/vitalaize#readme) has the install steps.
+1. **On the new machine, install VitalAIze as a collector.** On a Mac, open the app and pick **Collector only**; on its **Your hub** page pick the hub, then click **Start the collector and pair**. On Linux, run `bin/vitalaize setup` and answer `collector`. Either looks for a hub on your network for a few seconds. If it finds none, or more than one, give it the hub's address, like `192.168.1.20`. The [README](https://github.com/kyroco/vitalaize#readme) has the install steps.
+
+   <img src="images/mac-role.jpg" alt="The Mac app's first setup step: Hub and collector, Hub only, or Collector only" width="560">
+
 2. **It shows a six-digit code**, like `482-913`, and says: "Open the mailbox on the hub's board and approve this code. It matches only this machine and expires in 10 minutes."
 
-   ![The Mac app showing a pairing code and waiting for the hub to approve](images/mac-pair-code.jpg)
+   <img src="images/mac-pair-code.jpg" alt="The Mac app showing a pairing code and waiting for the hub to approve" width="560">
 
    On Linux, or in a terminal on a Mac, the same thing looks like this:
 
-   ![vitalaize setup in a terminal: it asks what the machine does, shows a code, and says when the hub approved](images/setup-terminal.png)
+   <img src="images/setup-terminal.png" alt="vitalaize setup in a terminal: it asks what the machine does, shows a code, and says when the hub approved" width="700">
 
 3. **On the hub's board, open the mailbox**, the envelope button at the top. It holds one item: "A new machine wants to connect", with the machine's name and the code it shows. Tap **Approve** only if the code matches what the machine shows. **Refuse** turns it away.
 
-   ![The mailbox on the board: a new machine wants to connect, with its code and the Approve and Refuse buttons](images/mailbox-pairing.png)
+   <img src="images/mailbox-pairing.png" alt="The mailbox on the board: a new machine wants to connect, with its code and the Approve and Refuse buttons" width="390">
 
 4. **The machine saves its certificate and starts streaming.** Within a few seconds its sessions show on the board.
 
@@ -48,10 +51,6 @@ Nothing is typed or pasted between the machines. The code is what proves that th
 - A machine that stops asking (you closed its window, say) leaves the mailbox after about a minute.
 - The mailbox holds 5 requests at once, and one for each machine name.
 - A machine's name can use letters, numbers, spaces, dots, `-` and `_`, 63 at most, and cannot be the hub's own name.
-
-The Mac app's first step, where you say what the Mac does:
-
-![The Mac app's first setup step: Hub and collector, Hub only, or Collector only](images/mac-role.jpg)
 
 ## Connected machines
 

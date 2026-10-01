@@ -10,7 +10,7 @@ One card per Claude Code or Codex session, on the machine that runs the board an
 
 A session on one of your other machines carries that machine's name. If the hub loses the link to a machine, its cards stay with their last status, marked stale with a dashed border, until the machine is back.
 
-![A card from another machine, marked stale since the hub lost its link](images/card-stale.png)
+<img src="images/card-stale.png" alt="A card from another machine, marked stale since the hub lost its link" width="318">
 
 See [Connecting other machines](Connecting-other-machines).
 
@@ -25,7 +25,7 @@ The envelope button by the clock opens the mailbox: the few things the board nee
 - **A new machine wants to connect.** It shows the machine's name and the code that machine shows, with Approve and Refuse. See [Connecting other machines](Connecting-other-machines).
 - **Track a new repo?** When someone works in a GitHub repository the Git tab does not follow, on the hub or on a connected machine, the mailbox asks once for that repository. **Track** adds it to the board's list and the Git tab picks it up. **Ignore** is remembered, so it never asks about that repository again. If the hub's GitHub login cannot see the repository, the item says so and offers only Ignore. The repositories you ignored are listed on the board's Settings page, each with **Ask again**.
 
-![The mailbox asking whether to track a repository someone is working in](images/mailbox-repo.png)
+<img src="images/mailbox-repo.png" alt="The mailbox asking whether to track a repository someone is working in" width="390">
 
 Anyone who can open the board can read the mailbox. Deciding needs a browser on the hub's own machine, or the board password.
 

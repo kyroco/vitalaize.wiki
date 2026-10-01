@@ -4,7 +4,7 @@ If you would sooner write a file, everything can also live in `settings.exs`. An
 
 The file is one Elixir map. Text goes in `"double quotes"`, lists in `[square brackets]`, `nil` means "not set", and every line inside the map ends with a comma.
 
-![Settings in the Mac app: the Board section, with the settings that restart the board marked](images/mac-settings.jpg)
+<img src="images/mac-settings.jpg" alt="Settings in the Mac app: the Board section, with the settings that restart the board marked" width="560">
 
 ## Where the file is
 

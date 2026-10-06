@@ -110,7 +110,7 @@ From 0.4.0. A limit on what your agents use in a day or a week. When a total pas
 | Setting | Default | What it does |
 | -- | -- | -- |
 | `budget.claude_dollars` | `nil` | Claude spend limit, in dollars at API list prices, as on Trends. `nil` means no limit. |
-| `budget.claude_dollars_per` | `"day"` | `"day"` or `"week"`. A week starts on Monday, in the board's time zone. |
+| `budget.claude_dollars_per` | `"day"` | `"day"` or `"week"`. A week starts on Monday. Days follow the time zone of the hub's own clock, as Trends does, not `timezone`. |
 | `budget.claude_tokens` | `nil` | Claude token limit. It counts cache reads and writes too, which are most of it. |
 | `budget.claude_tokens_per` | `"day"` | `"day"` or `"week"`. |
 | `budget.codex_tokens` | `nil` | Codex token limit, counted the same way. |

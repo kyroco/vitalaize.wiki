@@ -54,7 +54,7 @@ From 0.4.0. Set a limit on Claude spend, Claude tokens or Codex tokens, per day 
 - **Only on the channels you pick.** Under Budget, switch each channel on or off for budget alerts; all are on at first. A channel sends only when it is also set up above.
 - **Tried again until it goes out.** If no channel takes the alert (none is set up, or each one failed), the next check, a minute later, tries again.
 - **It needs the archive.** Totals come from the saved sessions, added up as on Trends, so sessions from your other machines count. A busy session on the hub counts once it pauses for `archive.settle_seconds` (2 minutes). With the archive off, no limit is checked and the strip says so.
-- **A week starts on Monday**, in the board's time zone.
+- **A week starts on Monday.** Days and weeks follow the time zone of the hub's own clock, as Trends does, not the `timezone` setting. On a hub whose clock is set to UTC, a day ends at 8 PM Eastern.
 
 ## If no alert comes
 

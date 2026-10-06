@@ -5,11 +5,11 @@ VitalAIze has two kinds of machine. The **hub** runs the board: it reads its own
 <picture><source media="(prefers-color-scheme: dark)" srcset="images/diagram-machines-dark.png"><img src="images/diagram-machines-light.png" alt="Collectors on your network stream filtered events to the hub over an encrypted link. The hub serves the board to an iPad, asks GitHub, AWS and New Relic for news, and sends alerts." width="900"></picture>
 
 - **Hub to iPad.** The board is a live web page on port 4747. Only what changed is sent to the screen. With a `token` set, each device needs it once (see [Settings](Settings)).
-- **Collectors to hub.** Each collector keeps one encrypted link open to the hub, on the hub's port 4748. Both ends prove who they are with certificates: the hub made one for each machine when you connected it. A machine without a valid certificate cannot connect at all. See [Connecting other machines](Connecting-other-machines).
+- **Collectors to hub.** Each collector keeps one encrypted link open to the hub, on the hub's port 4748. Both ends prove who they are with certificates: the hub made one for each machine when you connected it. A machine without a valid certificate cannot connect at all. Each time a collector connects, the hub also tells it the board's port. From 0.4.0, a collector whose tries keep failing asks the hub's pairing door, on the board's port, whether it was removed; on an answer of "removed" that the hub signed, it stops trying. See [Connecting other machines](Connecting-other-machines).
 - **Finding the hub.** The hub announces itself on your network (with `dns-sd` on a Mac, and `avahi-publish-service` on Linux when `avahi-utils` is installed). A new machine looks for it for a few seconds when you connect it. If it finds none, you type the hub's address.
-- **GitHub.** Through the `gh` command, signed in as you. The board reads each repository's runs, merge queue and pull requests every 30 seconds, and its list of workflow files and its deploy workflows every 2 minutes. A deploy file a repository does not have is not asked for. The archive saves finished runs and their jobs every 5 minutes. From 0.4.0 it also saves each repository's merged pull requests, and, when the login has admin rights, reads its list of self-hosted runners. Once a day the board also asks GitHub for the latest VitalAIze release.
+- **GitHub.** Through the `gh` command, signed in as you. The board reads each repository's runs, merge queue and pull requests every 30 seconds, and its list of workflow files and its deploy workflows every 2 minutes. A deploy file a repository does not have is not asked for. The archive saves finished runs and every attempt's jobs every 5 minutes. From 0.4.0 it also saves each repository's merged pull requests, and once a day reads whether each repository is public and its default branch. After the board was off, it reads the runs it missed, from the day before its last good round and no further back than `archive.backfill_days`. From 0.4.0 the board also reads each repository's list of self-hosted runners every 2 minutes when the login has admin rights; after GitHub refuses it, once an hour. Once a day the board also asks GitHub for the latest VitalAIze release.
 - **AWS (optional).** Through the `aws` command with read-only profiles: whether dev's database and services are awake, and whether prod runs the same build as dev. The reads only look at settings, so they never wake a sleeping dev.
-- **New Relic (optional).** Its NerdGraph API. The key is read from 1Password with `op read` once at start, and kept in memory only.
+- **New Relic (optional).** Its NerdGraph API. The key comes from your keychain (or, on Linux, a file only your user can read) when you typed it in, and otherwise from 1Password with `op read`. It is read at start and again when either setting changes, and kept in memory only.
 - **Alerts.** See [Alerts](Alerts).
 
 Collectors only talk to the hub. Only the hub talks to the outside.
@@ -37,7 +37,7 @@ Every line passes through one filter before it can leave the machine. Nothing el
 - The session's title, its folder, its git branch, its GitHub repository as `owner/name`, and links to its pull requests.
 - The first prompt and the latest prompt, clipped: 300 characters for Claude, 500 for Codex. The latest prompt changes as you work, so over a live session the start of each prompt is sent once.
 - Whether the session is working, idle or waiting on you, and what kind of wait it is.
-- From 0.4.0: the name and state (online, busy or offline) of any GitHub runner on the machine that ran a tracked repository's jobs in the last day. Never the runner's folder, its jobs or its logs.
+- From 0.4.0: the name and state (online or busy) of each GitHub runner running on the machine whose folder the collector's user can read, at most 100. Never the runner's folder, its jobs or its logs. The hub marks a runner offline when the collector stops listing it, and the board uses a report only for a runner that ran the repository's jobs in the last day.
 
 **Never sent:**
 
@@ -58,7 +58,7 @@ What passed the filter is kept on the collector's disk until the hub says it is 
 The hub saves what arrives in its database and shows it:
 
 - **A live card** on the Agents tab while the session works, idles or waits, marked with that machine's name.
-- **The Archive and Trends**, saved every few seconds while the session runs. A session counts once, however it reached the hub.
+- **The Archive and Trends**, saved every few seconds while the session runs. A session counts once, however it reached the hub. From 0.4.0 the hub takes in but does not save a number that cannot be right, such as a time before 1970 or more than a day ahead of its clock, or one request costing over $10,000.
 - If a machine's link closes, or the machine says nothing for 90 seconds, its cards stay with their last status and are marked stale, with a dashed border and a note that says since when. They come back to life when the machine reconnects. The hub takes a card down when the collector says the session ended, or a day after the link closed.
 
 On the hub's own machine nothing is streamed. The board reads the sessions directly:
@@ -98,7 +98,7 @@ The database is SQLite. Nothing in it leaves the hub. A collector has no databas
 
 ## When something fails
 
-Each source (Claude, Codex, GitHub, usage, AWS, New Relic) runs on its own timer. If one fails, its panel keeps its last good data, says how old it is and why, and the rest of the board carries on. The next round tries again. Trends say "Loading…" beside a section while its history is still coming in.
+Each source (Claude, Codex, GitHub, usage, AWS, New Relic) runs on its own timer. If one fails, its panel keeps its last good data, says how old it is and why, and the rest of the board carries on. The next round tries again. Trends say "Loading…" beside a section while its history is still coming in. Every outside program the board runs (`gh`, `claude`, `aws`, `op`) has a time limit. From 0.4.0, when it passes, the program and everything it started are stopped, so one stuck call cannot hold up the rest.
 
 ## GitHub's call limit
 

@@ -1,4 +1,4 @@
-You change settings on the machine that runs VitalAIze: in the VitalAIze app on a Mac (**Settings**), or with `bin/vitalaize setup` in a terminal on a Mac or Linux. Both save to the same file, `settings.json`, so either can change what the other saved. Most changes are in use within a few seconds. A few restart VitalAIze, and only then: what the machine does, the board's port and password, the New Relic page and its key, saving this machine's Claude sessions, taking collectors and their port, and the two AWS profiles.
+You change settings on the machine that runs VitalAIze: in the VitalAIze app on a Mac (**Settings**), or with `bin/vitalaize setup` in a terminal on a Mac or Linux. Both save to the same file, `settings.json`, so either can change what the other saved. Most changes are in use within a few seconds. A few restart VitalAIze, and only then: what the machine does, the board's port and password, turning the New Relic page on or off, saving this machine's Claude sessions, taking collectors and their port, and the two AWS profiles.
 
 If you would sooner write a file, everything can also live in `settings.exs`. Anything you leave out uses its default, so you only write the parts that differ. The file in the repo, [settings.example.exs](https://github.com/kyroco/vitalaize/blob/main/settings.example.exs), is a good start: copy it to `settings.exs` and change what you need. What the app or `vitalaize setup` saves goes on top of it.
 
@@ -103,6 +103,24 @@ See [Alerts](Alerts) for how to set each one up. All are on the page, and take e
 | `alerts.pushover_user` | `nil` | Your Pushover user key. |
 | `alerts.pushover_token` | `nil` | The API token of an app you made at Pushover. Both Pushover settings are needed. |
 
+### Budget
+
+From 0.4.0. A limit on what your agents use in a day or a week. When a total passes its limit, a strip on the board says so and one alert goes out (see [Alerts](Alerts#budget-alerts)). Every limit needs `archive.enabled`. All are on the page, and take effect at once.
+
+| Setting | Default | What it does |
+| -- | -- | -- |
+| `budget.claude_dollars` | `nil` | Claude spend limit, in dollars at API list prices, as on Trends. `nil` means no limit. |
+| `budget.claude_dollars_per` | `"day"` | `"day"` or `"week"`. A week starts on Monday, in the board's time zone. |
+| `budget.claude_tokens` | `nil` | Claude token limit. It counts cache reads and writes too, which are most of it. |
+| `budget.claude_tokens_per` | `"day"` | `"day"` or `"week"`. |
+| `budget.codex_tokens` | `nil` | Codex token limit, counted the same way. |
+| `budget.codex_tokens_per` | `"day"` | `"day"` or `"week"`. |
+| `budget.by_messages`, `budget.by_slack`, `budget.by_ntfy`, `budget.by_pushover` | `true` | Which channels get budget alerts. A channel sends only when it is set up under Alerts. |
+
+A limit is a whole number. The app and `vitalaize setup` take it with commas or spaces, such as `$1,500` or `50 000 000`.
+
+<img src="images/settings-budget.jpg" alt="The Budget and New Relic sections of the board's Settings page: a Claude spend limit of 200 per week and the four channel switches" width="600">
+
 ### GitHub
 
 Read through the `gh` command, which must be signed in (`gh auth login`).
@@ -113,7 +131,7 @@ Read through the `gh` command, which must be signed in (`gh auth login`).
 | `github.repo` | `"your-org/your-repo"` | The one repository to follow when `repos` is empty. Files from before several repositories use this. | |
 | `github.branch` | `"main"` | The main branch. | page |
 | `github.poll_seconds` | `30` | How often to read runs, the merge queue and pull requests. | |
-| `github.deploy_poll_seconds` | `120` | How often to read the deploy workflows. | |
+| `github.deploy_poll_seconds` | `120` | How often to read the deploy workflows, and each repository's list of self-hosted runners. That list needs admin rights on the repository; after GitHub refuses it, the board asks again once an hour. | |
 | `github.gate_workflow` | `"ci.yml"` | The first repository's workflow file that gates merges. Its latest finished run says whether main is green. | page |
 | `github.gate_check` | `"ci"` | The check name on pull requests. | |
 | `github.dev_deploy` | `"deploy-staging.yml"` | The first repository's dev deploy workflow file. | page |
@@ -172,25 +190,26 @@ Off until you name read-only AWS profiles for prod and dev (`builds.dev_profile`
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `archive.enabled` | `true` | Keep every session in the database, for Archive and Trends. Off also turns off everything that needs the database: collectors, the saved GitHub runs, and announcing the board on your network. | |
+| `archive.enabled` | `true` | Keep every session in the database, for Archive and Trends. Off also turns off everything that needs the database: collectors, the saved GitHub runs and pull requests (so Shipped and CI minutes on Trends), budget limits, and announcing the board on your network. | |
 | `archive.collect_local` | `true` | Save this machine's own sessions. Off makes a hub that only keeps what other machines send. `role: "hub"` turns it off whatever is set here. | page, restart |
 | `archive.advertise` | `true` | Announce the board on your network, so collectors find it. | |
 | `archive.path` | `nil` | Where the database lives. `nil` picks the usual place (see [How it works](How-it-works#where-data-lives)). | |
 | `archive.machine` | `nil` | This machine's name in the database. `nil` uses its network name. | |
-| `archive.backfill_days` | `14` | Days of sessions to save on the first start. | page |
+| `archive.backfill_days` | `14` | Days of sessions, GitHub runs and pull requests to save on the first start. It is also the furthest back the board reaches for runs it missed while it was off. | page |
 | `archive.settle_seconds` | `120` | Save a session once it has been quiet this long. | page |
 | `archive.poll_seconds` | `60` | How often to look for sessions to save. | |
-| `archive.github_poll_seconds` | `300` | How often to save GitHub runs and jobs. | |
-| `archive.github_jobs_per_round` | `100` | At most this many runs get their jobs saved each round (one GitHub call each). | |
+| `archive.github_poll_seconds` | `300` | How often to save GitHub runs, jobs and merged pull requests. Once a day it also reads whether each repository is public and its default branch. | |
+| `archive.github_jobs_per_round` | `100` | At most this many runs get their jobs saved each round (one GitHub call each, or one per 100 jobs for a bigger run). Every attempt's jobs are saved. | |
 
 ### New Relic
 
-The New Relic tab, read through its NerdGraph API. Two limits in 0.3.0: the key can only come from 1Password (there is no field to type it into yet), and the checks are set in `settings.exs` only, so the tab is empty until you write `new_relic.checks` there.
+The New Relic tab, read through its NerdGraph API. The checks are set in `settings.exs` only, so the tab is empty until you write `new_relic.checks` there.
 
 | Setting | Default | What it does | Page |
 | -- | -- | -- | -- |
-| `new_relic.enabled` | `true` | `false` removes the tab: the board never asks 1Password or New Relic for anything. | page, restart |
-| `new_relic.api_key_ref` | `nil` | Where your New Relic User API key (it starts with `NRAK-`) lives in 1Password, like `"op://Private/New Relic/credential"`. The board runs `op read` with it once at start and keeps the key in memory only. | page, restart |
+| `new_relic.enabled` | `true` | `false` removes the tab: the board never asks the keychain, 1Password or New Relic for anything. | page, restart |
+| New Relic API key | none | From 0.4.0. Type your New Relic User API key (it starts with `NRAK-`) in the app or `vitalaize setup`. It is kept in your login keychain on a Mac, and in `keys/new_relic` beside the database on Linux, a file only your user can read; never in `settings.json`. It is shown only as dots or "set". Type a new one to replace it; empty the field (`-` in `vitalaize setup`) to remove it. A typed key wins over 1Password. | page |
+| `new_relic.api_key_ref` | `nil` | Or where the key lives in 1Password, like `"op://Private/New Relic/credential"`, read with 1Password's `op` command. Used only when no key is typed. The key is read again whenever either changes, with no restart, and kept in memory only. | page |
 | `new_relic.account_id` | `nil` | Your New Relic account number. | page |
 | `new_relic.region` | `"us"` | `"us"` or `"eu"`. | page |
 | `new_relic.poll_seconds` | `60` | How often to check. | |

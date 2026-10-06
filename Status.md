@@ -1,12 +1,28 @@
-What each release shipped, and what is being built now. This page matches our tracker as of October 5, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
+What each release shipped, and what is being built now. This page matches our tracker as of October 6, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
 ## Being built now
 
-Step 2 of the [Roadmap](Roadmap), which will be 0.4.0: what shipped work costs. Built and merged, not yet released: cost per merged pull request, CI minutes per session and per pull request, a budget alert per day or week, your own CI machines on the Git tab, tap a run for its details, a collector learning it was removed while it was off, and a field to type the New Relic key into. Still to come in this step: forecasts of where the Claude, Codex and GitHub limits will land.
+Step 3 of the [Roadmap](Roadmap), which will be 0.5.0: keep agents moving.
+
+## 0.4.0: what shipped work costs (October 6, 2026)
+
+The latest release. It is step 2 of the [Roadmap](Roadmap). To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+
+- **Cost per merged pull request.** A Shipped section on Trends: merged pull requests, Claude's cost per merged pull request, and tokens per merged pull request. Tokens per merged pull request leads the Claude and Codex comparison, in place of tokens per 1,000 lines.
+- **CI minutes per session and per pull request**, counted the way GitHub bills them, in a session's details and on Trends.
+- **Budget limits.** A limit on Claude spend, Claude tokens or Codex tokens, per day or per week. Passing one shows a strip on the board and sends one alert. See [Alerts](Alerts#budget-alerts).
+- **Your own CI machines.** The Git tab shows which runs ran on your own machines (self-hosted runners) and whether each runner is up, and Trends splits runner time between GitHub's machines and yours.
+- **Tap a run** on the Git tab to see its jobs, runners and the step that failed in a panel over the board.
+- **Type the New Relic key in**, in the Mac app or `vitalaize setup`, instead of only pointing at 1Password.
+- **A collector removed while it was off finds out** when it comes back, and stops trying.
+- **GitHub runs from the days the board was off** are saved when it comes back, up to `archive.backfill_days` back.
+- **Fixed before the release:** each merged pull request counts once; a GitHub read that hangs is stopped instead of freezing the board's numbers for a day; the hub keeps out numbers from a collector that cannot be right; a run waiting for approval says so; Remove says what happened to the New Relic key.
+
+The work toward forecasts of where your plan limits will land moved out of this release; it has no version yet.
 
 ## 0.3.0: your other machines, live (October 1, 2026)
 
-The latest release. It is step 1 of the [Roadmap](Roadmap) and holds two groups of changes. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+It was step 1 of the [Roadmap](Roadmap) and holds two groups of changes.
 
 ### Close the gaps from 0.2.0
 
@@ -41,7 +57,7 @@ A new way to connect your other machines, which replaces the Connect command, th
 
 ### Not fixed yet
 
-- A machine you disconnect while it is off never learns it, and keeps trying. Pair it again. See [Troubleshooting](Troubleshooting#a-collector-says-the-hub-is-not-answering-but-the-hub-is-up).
+- A machine you disconnect while it is off never learns it, and keeps trying. Fixed in 0.4.0.
 - The collector has not yet been tried by us between two real machines on a network, and Codex "Needs you" not yet with a real Codex. See [Known limits](Known-limits).
 
 ## 0.2.0: Linux (September 29, 2026)

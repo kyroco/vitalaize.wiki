@@ -5,7 +5,7 @@ Most answers start in the board's log. On a Mac with the app it is `~/Library/Lo
 ## The iPad cannot reach the board
 
 - Check that both are on the same Wi-Fi.
-- Check that the firewall allows incoming connections on the board's port (4747 unless you changed it): on a Mac in System Settings, Network, Firewall; on Linux with ufw, `sudo ufw allow 4747/tcp`. A hub that takes collectors also needs the link's port open (4748 unless you changed it).
+- Check that the firewall allows incoming connections on the board's port (4747 unless you changed it): on a Mac in System Settings, Network, Firewall; on Linux with ufw, `sudo ufw allow 4747/tcp`. A hub that takes collectors also needs the link's port open (4748 unless you changed it); collectors use the board's port too, to pair and to ask whether they were removed.
 - Use the address the board printed when it started (VitalAIze shows it on a Mac), not `localhost`.
 
 ## "Add ?token= ..." on the page
@@ -30,6 +30,19 @@ The board's log says which channel failed and why.
 - **Codex:** Codex alerts need the one-time step on the [Codex](Codex) page. See the next section.
 
 See [Alerts](Alerts) for the setup of each channel.
+
+## The board says Over budget, or no budget alert comes
+
+- **No strip and no alert:** budget limits need the archive. With a limit set and the archive off, the strip says no limit is checked; turn `archive.enabled` back on in `settings.exs`.
+- **No alert, but the strip shows:** under Budget in Settings, check that the channel is switched on for budget alerts, and that it is set up under Alerts. Until a channel takes the alert, the board tries again every minute; the log says which channel failed.
+- **The strip came late:** a busy session on the hub counts only once it pauses for `archive.settle_seconds` (2 minutes).
+- **One alert for each limit, per day or week.** It does not repeat. See [Alerts](Alerts#budget-alerts).
+
+## Shipped on Trends says it can't read pull requests
+
+- **"Can't read pull requests in acme/api: the GitHub sign-in is not allowed to"**: the account `gh` is signed in as cannot read that repository's pull requests. Sign in as one that can (`gh auth login`), or stop following the repository.
+- **"Can't read pull requests in acme/api right now, trying again every 5 minutes"**: GitHub did not answer. It tries again by itself.
+- **"Loading…"** stays until each repository's pull requests have been read once.
 
 ## A Codex session never shows Needs you
 
@@ -67,7 +80,7 @@ The hub has lost the link to that card's machine. The note on the card says sinc
 
 ## A collector says the hub is not answering, but the hub is up
 
-If you tapped **Disconnect** for that machine on the hub while the machine was off or out of reach, it never heard that it was removed. The hub now turns it away, and all the machine sees is a connection that fails, so it keeps trying. Pair it again: **Pair again…** in the app, or `bin/vitalaize setup` on Linux, typing the hub's address when it asks. A machine that was connected when you tapped Disconnect is told at once, and says the hub removed it.
+If you tapped **Disconnect** for that machine on the hub while the machine was off or out of reach, the hub now turns it away, and all the machine sees is a connection that fails. From 0.4.0 the machine asks the hub whether it was removed after a few failed tries, and within about three minutes says the hub removed it. A machine still on 0.3.0, or one removed after the board's port changed and before it connected again, never finds out and keeps trying. Pair it again: **Pair again…** in the app, or `bin/vitalaize setup` on Linux, typing the hub's address when it asks. A machine that was connected when you tapped Disconnect is told at once, and says the hub removed it.
 
 ## Main says Unknown
 
@@ -75,7 +88,7 @@ The status line says why. It says "no gate run today" when the repository's gate
 
 ## The New Relic tab is empty
 
-The checks it shows are set in `settings.exs` only (`new_relic.checks`); the app and `vitalaize setup` cannot set them yet. The key must be in 1Password, with the `op` command signed in on the board's machine. See [Settings](Settings#new-relic).
+The checks it shows are set in `settings.exs` only (`new_relic.checks`); the app and `vitalaize setup` cannot set them yet. The key must be typed in (the VitalAIze app or `vitalaize setup`), or be in 1Password with the `op` command signed in on the board's machine. The tab says which read failed. See [Settings](Settings#new-relic).
 
 ## Costs look wrong
 

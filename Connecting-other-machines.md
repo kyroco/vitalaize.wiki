@@ -1,10 +1,10 @@
 You can run Claude Code and Codex on several machines and see them all on one board. The machine that runs the board is the **hub**. Each other machine is a **collector**: it watches its own sessions and streams what the board needs to the hub, over an encrypted link. Its sessions get live cards on the hub's board, show Needs you and send your [alerts](Alerts), and are saved for the Archive and Trends. See [How it works](How-it-works) for the whole picture.
 
-This page describes version 0.3.0. If a machine of yours was connected by 0.2.0, see [Upgrading from 0.2.0](#upgrading-from-020) below.
+This page describes version 0.4.0. If a machine of yours is on 0.3.0, see [Upgrading from 0.3.0](#upgrading-from-030); if one was connected by 0.2.0, see [Upgrading from 0.2.0](#upgrading-from-020) below.
 
 ## What a collector sends
 
-Numbers, short names and a few short lines of text: tokens and cost, the model, tool names, the session's title, folder, git branch and repository, the first and the latest prompt clipped short, and whether the session is working, idle or waiting on you.
+Numbers, short names and a few short lines of text: tokens and cost, the model, tool names, the session's title, folder, git branch and repository, the first and the latest prompt clipped short, and whether the session is working, idle or waiting on you. From 0.4.0 it also sends the name and state of each GitHub runner running on the machine.
 
 It never sends the agent's replies, what tools were given or returned, the commands a session ran, or the names and contents of your files. [How it works](How-it-works#what-crosses-the-network-and-what-never-does) has the full list.
 
@@ -13,7 +13,7 @@ To try all of this step by step, with what you should see at each step and where
 ## Before you start
 
 - **The hub must take collectors.** This is off until you turn it on. On the hub, open the VitalAIze app and click **Settings** (on Linux, run `bin/vitalaize setup`), and turn on **Take collectors** under **Collectors on other machines**. The board restarts. See [Settings](Settings#collectors).
-- **Two ports on the hub.** A new machine asks to connect on the board's port (4747), and then streams on the link's port (4748). If the hub has a firewall, allow both.
+- **Two ports on the hub.** A new machine asks to connect on the board's port (4747), and then streams on the link's port (4748). A connected machine also uses the board's port to ask whether it was removed. If the hub has a firewall, allow both.
 - **Same network.** The hub and its collectors are meant to sit on one network you trust, such as your home or office.
 
 ## Connect a machine
@@ -60,7 +60,7 @@ The hub's Settings page lists **Connected machines**: each machine's name, its s
 
 **Disconnect** takes a machine's certificate away. Tap it, then tap **Tap again** within 8 seconds. The hub tells the machine and closes its link at once, and the machine stops trying. To connect it again, pair it again: **Pair again…** in the app. On Linux, run `bin/vitalaize setup` and type the hub's address when it asks for one; pressing Enter there keeps the pairing the hub took away.
 
-A machine that is off or out of reach when you tap Disconnect is not told. When it comes back the hub turns it away, and it keeps trying and says the hub is not answering. Pair it again the same way. A machine removed in the moment it connects is told, like one that was connected.
+A machine that is off or out of reach when you tap Disconnect is not told at once. When it comes back the hub turns it away. From 0.4.0 the machine then asks the hub whether it was removed, and within about three minutes stops and shows it was removed. A machine still on 0.3.0 keeps trying and says the hub is not answering. Pair it again the same way. A machine removed in the moment it connects is told, like one that was connected.
 
 ## Pairing a machine again
 
@@ -70,12 +70,16 @@ Pair a machine again under the same name and the hub makes it a new certificate 
 
 A collector keeps what it has not sent on its own disk and keeps trying, up to a minute apart. When the hub is back it carries on from where the hub left off. On the board, that machine's cards are marked stale in the meantime.
 
+## Upgrading from 0.3.0
+
+Install 0.4.0 on the hub and on each collector the same way you installed 0.3.0; pairings are kept. A collector still on 0.3.0 keeps working with a 0.4.0 hub, but only a 0.4.0 collector reports the GitHub runners on its machine and finds out when it was removed while it was off.
+
 ## Upgrading from 0.2.0
 
 In 0.2.0 a machine was connected with the Connect command from the hub's Settings page, which added upload hooks to its Claude and Codex settings and gave it the hub's key. 0.3.0 has none of that: no Connect command, no upload scripts, no key.
 
-- **A 0.3.0 hub refuses the old uploads.** A machine still on the old hooks gets the answer "This hub no longer takes uploads from the old collector (VitalAIze 0.2.0)", and its sessions stop arriving until you move it across.
-- **To move a machine across,** install 0.3.0 on it as a collector, as above. Setup takes VitalAIze's old hooks out of that machine's Claude and Codex settings and deletes the old upload script. It leaves every other hook as it was, and keeps a copy of each file it changes beside it, such as `settings.json.before-collector`.
+- **A 0.3.0 or newer hub refuses the old uploads.** A machine still on the old hooks gets the answer "This hub no longer takes uploads from the old collector (VitalAIze 0.2.0)", and its sessions stop arriving until you move it across.
+- **To move a machine across,** install the newest version on it as a collector, as above. Setup takes VitalAIze's old hooks out of that machine's Claude and Codex settings and deletes the old upload script. It leaves every other hook as it was, and keeps a copy of each file it changes beside it, such as `settings.json.before-collector`.
 - **Sessions the hub saved before stay** in the Archive and Trends, and a session counts once.
 - **On a Mac that had an older install**, opening the new app repairs what the older one left behind, says what it did, and keeps a copy of each file it changed in a `backups` folder beside the database.
 

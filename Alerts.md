@@ -1,4 +1,4 @@
-Once each time a session starts waiting on you, the board sends an alert on every channel you set up. Use as many channels as you like; leave one empty to turn it off. With none set up, alerts are off.
+The board sends two kinds of alert: once each time a session starts waiting on you, on every channel you set up, and, from 0.4.0, once when you pass a budget limit (see [Budget alerts](#budget-alerts)). Use as many channels as you like; leave one empty to turn it off. With none set up, alerts are off.
 
 ## Where to set them
 
@@ -43,6 +43,18 @@ That text leaves your machines on every channel you turn on. Messages carries it
 - **Claude sessions on the machine that runs the board.**
 - **Claude sessions on every machine connected to it.** The machine's collector reports the moment one of its sessions starts waiting (a permission prompt, a question, or a form from an MCP server). Its card shows Needs you on the hub's board, marked with that machine's name, until the session moves on. The alert waits about 5 seconds and is skipped if you answer first, and at most 20 go out in 10 minutes. See [Connecting other machines](Connecting-other-machines).
 - **Codex sessions**, on the hub or on a connected machine, once the Codex hook is set up on the machine where Codex runs. See [Codex](Codex).
+
+## Budget alerts
+
+From 0.4.0. Set a limit on Claude spend, Claude tokens or Codex tokens, per day or per week, under Budget in Settings (see [Settings](Settings#budget)). The board checks every minute. When a total passes its limit, a strip on the board says so, and one alert goes out:
+
+"VitalAIze: Claude spend this week passed your $200 limit ($245.88 so far)."
+
+- **One alert per limit, per day or week.** A restart does not send it again. Raise a limit that was passed, and it alerts again only when the new amount is passed.
+- **Only on the channels you pick.** Under Budget, switch each channel on or off for budget alerts; all are on at first. A channel sends only when it is also set up above.
+- **Tried again until it goes out.** If no channel takes the alert (none is set up, or each one failed), the next check, a minute later, tries again.
+- **It needs the archive.** Totals come from the saved sessions, added up as on Trends, so sessions from your other machines count. A busy session on the hub counts once it pauses for `archive.settle_seconds` (2 minutes). With the archive off, no limit is checked and the strip says so.
+- **A week starts on Monday**, in the board's time zone.
 
 ## If no alert comes
 

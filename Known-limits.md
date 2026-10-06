@@ -1,4 +1,4 @@
-What VitalAIze does not do yet, and where it can be wrong. This page describes version 0.3.0; see [Status](Status).
+What VitalAIze does not do yet, and where it can be wrong. This page describes version 0.4.0; see [Status](Status).
 
 ## Your network and your data
 
@@ -26,7 +26,7 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 ## Other machines
 
 - **Not yet tried by us between two real machines on a network.** The collector, pairing and the link were tested on one Mac and by the automated tests on Linux and macOS. If something breaks between your machines, tell us in [Issues](https://github.com/kyroco/vitalaize/issues).
-- **A machine you disconnect while it is off or out of reach never learns it.** When it comes back, the hub turns it away, but the machine only sees a failed connection: it keeps trying, and its app says the hub is not answering. Pair it again. See [Troubleshooting](Troubleshooting#a-collector-says-the-hub-is-not-answering-but-the-hub-is-up).
+- **A machine you disconnect while it is off learns it late, or not at all.** From 0.4.0 it asks the hub when its tries keep failing, so after a long time off it can take up to about three minutes to show it was removed. It never learns it when it is still on 0.3.0, when it was removed after the board's port changed and before it connected again, or when the hub's certificates were made anew; it keeps trying and says the hub is not answering. Pair it again. See [Troubleshooting](Troubleshooting#a-collector-says-the-hub-is-not-answering-but-the-hub-is-up).
 - **A card from another machine shows a little less.** It has no list of changed files, and its cost is worked out on that machine with that machine's prices.
 - **A machine that goes quiet.** When a machine's link closes, its cards stay, marked stale, for a day. The hub never guesses that a session ended; only its collector says so.
 - **Hubs and collectors run on Mac and Linux.** A Windows collector is on the [Roadmap](Roadmap).
@@ -39,7 +39,16 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 - **About six repositories.** Past that, the board may run out of GitHub calls. See [How it works](How-it-works#githubs-call-limit).
 - **Messages alerts need a Mac.** On Linux, use Slack, ntfy or Pushover.
 
+## Budget, CI minutes and Shipped
+
+- **Budget limits need the archive**, and a busy session on the hub counts only once it pauses for `archive.settle_seconds` (2 minutes), so a long run with no pause passes a limit late. Token limits count cache reads and writes, which are most of the tokens.
+- **CI minutes are an estimate of GitHub's bill.** GitHub prices its larger runners by size, which the board cannot see, so they count as a standard runner of the same system would, a floor. On a public repository, a job in a runner group that is neither GitHub's standard one nor labelled `self-hosted` is shown apart as not known. Minutes inside your plan's allowance are counted too, though GitHub would not charge them.
+- **A session on a long-lived branch such as develop collects everyone's runs** on that branch while it works there ([#127](https://github.com/kyroco/vitalaize/issues/127)), and a develop branch whose last release is older than `archive.backfill_days` can look like a stacked branch ([#125](https://github.com/kyroco/vitalaize/issues/125)).
+- **A Codex session, or a session from another machine, keeps one branch** for its whole span, so a switch of branch partway is not seen.
+- **Runs saved before 0.4.0 keep only their latest attempt's jobs.** They are not read again.
+- **A run that finishes days after it started is never saved as finished** ([#130](https://github.com/kyroco/vitalaize/issues/130)).
+- **A runner's state from GitHub needs admin rights** on the repository. Without them, only a collector on the runner's machine can report it, and only when the collector's user can read the runner's folder.
+
 ## New Relic
 
-- **The key can only come from 1Password.** You give the board the place of your New Relic key in 1Password (`new_relic.api_key_ref`), and it reads it with the `op` command. There is no field to type the key into yet. That is planned for 0.3.1.
 - **The checks are set in `settings.exs` only.** The app and `vitalaize setup` have no place for them yet, so the New Relic tab stays empty until you write `new_relic.checks` in the file. See [Settings](Settings#new-relic).

@@ -7,7 +7,7 @@ VitalAIze has two kinds of machine. The **hub** runs the board: it reads its own
 - **Hub to iPad.** The board is a live web page on port 4747. Only what changed is sent to the screen. With a `token` set, each device needs it once (see [Settings](Settings)).
 - **Collectors to hub.** Each collector keeps one encrypted link open to the hub, on the hub's port 4748. Both ends prove who they are with certificates: the hub made one for each machine when you connected it. A machine without a valid certificate cannot connect at all. See [Connecting other machines](Connecting-other-machines).
 - **Finding the hub.** The hub announces itself on your network (with `dns-sd` on a Mac, and `avahi-publish-service` on Linux when `avahi-utils` is installed). A new machine looks for it for a few seconds when you connect it. If it finds none, you type the hub's address.
-- **GitHub.** Through the `gh` command, signed in as you. The board reads each repository's runs, merge queue and pull requests every 30 seconds, and its list of workflow files and its deploy workflows every 2 minutes. A deploy file a repository does not have is not asked for. The archive saves finished runs and their jobs every 5 minutes. Once a day the board also asks GitHub for the latest VitalAIze release.
+- **GitHub.** Through the `gh` command, signed in as you. The board reads each repository's runs, merge queue and pull requests every 30 seconds, and its list of workflow files and its deploy workflows every 2 minutes. A deploy file a repository does not have is not asked for. The archive saves finished runs and their jobs every 5 minutes. From 0.4.0 it also saves each repository's merged pull requests, and, when the login has admin rights, reads its list of self-hosted runners. Once a day the board also asks GitHub for the latest VitalAIze release.
 - **AWS (optional).** Through the `aws` command with read-only profiles: whether dev's database and services are awake, and whether prod runs the same build as dev. The reads only look at settings, so they never wake a sleeping dev.
 - **New Relic (optional).** Its NerdGraph API. The key is read from 1Password with `op read` once at start, and kept in memory only.
 - **Alerts.** See [Alerts](Alerts).
@@ -37,6 +37,7 @@ Every line passes through one filter before it can leave the machine. Nothing el
 - The session's title, its folder, its git branch, its GitHub repository as `owner/name`, and links to its pull requests.
 - The first prompt and the latest prompt, clipped: 300 characters for Claude, 500 for Codex. The latest prompt changes as you work, so over a live session the start of each prompt is sent once.
 - Whether the session is working, idle or waiting on you, and what kind of wait it is.
+- From 0.4.0: the name and state (online, busy or offline) of any GitHub runner on the machine that ran a tracked repository's jobs in the last day. Never the runner's folder, its jobs or its logs.
 
 **Never sent:**
 

@@ -1,8 +1,8 @@
-What each release shipped, and what is being built now. This page matches our tracker as of October 1, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
+What each release shipped, and what is being built now. This page matches our tracker as of October 5, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
 ## Being built now
 
-Step 2 of the [Roadmap](Roadmap), which will be 0.4.0: what shipped work costs. Nothing in it is finished yet. A release made before 0.4.0 is finished will be 0.3.1, then 0.3.2. The first thing planned for 0.3.1 is a field to type the New Relic key into, so it no longer has to come from 1Password.
+Step 2 of the [Roadmap](Roadmap), which will be 0.4.0: what shipped work costs. Built and merged, not yet released: cost per merged pull request, CI minutes per session and per pull request, a budget alert per day or week, your own CI machines on the Git tab, tap a run for its details, a collector learning it was removed while it was off, and a field to type the New Relic key into. Still to come in this step: forecasts of where the Claude, Codex and GitHub limits will land.
 
 ## 0.3.0: your other machines, live (October 1, 2026)
 

@@ -48,13 +48,21 @@ Tap a repository, in a column or a quiet line, for its details: every workflow's
 
 ![One repository's details: running now, merge queue, failures, pull requests and every workflow](images/repo-details.jpg)
 
+From 0.4.0, tap any run, in a column or in a repository's details, for its jobs: each job's state, how long it took, the runner it ran on and the step that failed, with a link to the run on GitHub.
+
+### Your own CI machines
+
+From 0.4.0, if some jobs run on your own machines (self-hosted runners), the board says so. A run your machines worked on reads "on" and the runner's name, and a job on your own runner is marked "your machine". A job counts as yours when it carries the `self-hosted` label, or when its runner is in GitHub's list of the repository's runners. A repository with runners lists each one as online, busy or offline. That state comes from GitHub when the board's GitHub login has admin rights on the repository, and otherwise from a collector on the runner's machine. When neither can tell, the board says the state is not known, and why.
+
 ## Archive
 
 Every session is saved in a small SQLite database on the machine that runs the board, so you can look back at any one: what it cost, what tools it used, what it changed. Tap Archive at the top of the Agents tab.
 
 ## Trends
 
-A chart per measure, one bar per day: spend, tokens, cache hits, failed tool calls, lines added, GitHub run times and more. If you use both Claude and Codex, a row compares them, starting with how many tokens each spends per 1,000 lines of code. Hover over or tap any bar for its value. Tap Trends at the top of the Agents tab.
+A chart per measure, one bar per day: spend, tokens, cache hits, failed tool calls, lines added, GitHub run times, CI minutes and more. Hover over or tap any bar for its value. Tap Trends at the top of the Agents tab.
+
+From 0.4.0, a Shipped section shows merged pull requests per day, Claude's cost per merged pull request, each tool's tokens per merged pull request, and sessions per merged pull request. It says how many merged pull requests it could match to a session, such as "332 of 335 matched". If you use both Claude and Codex, a row compares them, starting with how many tokens each spends per merged pull request. GitHub run time is split into GitHub's runners and your own machines, with the paid minutes your machines saved (see [Your own CI machines](#your-own-ci-machines)).
 
 ![The Trends view: Claude and Codex compared, then each tool's own charts](images/trends.jpg)
 

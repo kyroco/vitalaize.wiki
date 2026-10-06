@@ -4,9 +4,15 @@ What each release shipped, and what is being built now. This page matches our tr
 
 Step 3 of the [Roadmap](Roadmap), which will be 0.5.0: keep agents moving.
 
+## 0.4.1: a fix for upgrades (October 6, 2026)
+
+The latest release. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+
+- **The board restarts when you install over it.** Installing a new version over a running board used to leave the old version running with its files replaced, so it showed bare text until it was restarted. The installer now restarts a running board or collector itself, also on an install from the command line.
+
 ## 0.4.0: what shipped work costs (October 6, 2026)
 
-The latest release. It is step 2 of the [Roadmap](Roadmap). To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+Step 2 of the [Roadmap](Roadmap).
 
 - **Cost per merged pull request.** A Shipped section on Trends: merged pull requests, Claude's cost per merged pull request, and tokens per merged pull request. Tokens per merged pull request leads the Claude and Codex comparison, in place of tokens per 1,000 lines.
 - **CI minutes per session and per pull request**, counted the way GitHub bills them, in a session's details and on Trends.

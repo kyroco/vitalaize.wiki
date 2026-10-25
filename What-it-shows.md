@@ -14,7 +14,7 @@ When you set a budget limit and pass it, a strip under the header says so on eve
 
 ## Agents tab
 
-One card per Claude Code or Codex session, on the machine that runs the board and on every machine connected to it, marked with that tool's icon and the repository it works in. Each card says whether the session is working (green), idle, or needs you (orange), plus how full its context is, its model and effort, lines added and removed, its helper agents, and its cost (Claude) or tokens and plan use (Codex).
+One card per Claude Code or Codex session, on the machine that runs the board and on every machine connected to it, marked with that tool's icon and the repository it works in. Each card says whether the session is working (green), idle, or needs you (orange), plus the issue it is on, how full its context is, its model and effort, lines added and removed, its helper agents, and its cost (Claude) or tokens and plan use (Codex).
 
 A session on one of your other machines carries that machine's name. If the hub loses the link to a machine, its cards stay with their last status, marked stale with a dashed border, until the machine is back.
 
@@ -26,6 +26,49 @@ Two things get no card, because nobody is running them:
 
 - **A background Claude session that ended or was stopped.** Claude Code can keep listing it for hours; the board shows a session only while it has a process, a status, or a question waiting on you.
 - **A chat the Codex app copied in from another tool.** It gets a card once someone carries it on in Codex. See [Codex](Codex#chats-the-codex-app-copied-in).
+
+### The issue each card is on
+
+After 0.4.2, in the next release, a card shows the GitHub issue its session is working on, such as `#1418`. When the issue is in a different repository from the one the session works in, the card names that repository too, such as `acme/shop#1418`.
+
+The board finds the issue from what someone told the session. The first of these that matches wins:
+
+1. **A prompt that names an issue.** The board looks in the session's prompts for an issue written the way people write one:
+   - `#1418`
+   - `issue 1418` or `issue #1418`, in any capitals
+   - a link to the issue, such as `https://github.com/acme/shop/issues/1418`
+   - a link from a GitHub project board that opens the issue, such as `https://github.com/orgs/acme/projects/2?pane=issue&issue=acme%7Cshop%7C1418`
+
+   A link names its own repository. The other forms mean the repository the session works in. The words after a slash command count too, so `/work-on #1418` names issue 1418.
+
+   The board keeps the first three of these that a session names, in the order they were written, across all its prompts, and then stops looking. It asks GitHub about them in that order, and the first one that is an issue wins. A number that is a pull request, or that the repository does not have, is passed over. So a session that starts with "hey" and names `#1418` two prompts later shows `#1418`, and a later prompt that names `#1300` does not change it.
+2. **An open pull request from the session's branch.** If no prompt names an issue, the board looks for an open pull request from the branch the session is on, in the session's own repository. The card shows the first issue in that repository that the pull request says it closes, such as with `Fixes #1418` in its description. A pull request from a fork does not count.
+3. **Neither.** The card shows no issue number.
+
+The board reads only what the hub's signed-in `gh` can read, and asks GitHub about each issue and each branch at most once every two minutes. A new session's number can take a few minutes to show.
+
+### Milestone lines
+
+Above the cards, the Agents tab shows one line for each milestone that a card's issue is in, such as:
+
+> Checkout: 2. Pay by card · 3 of 8 done
+
+- "3 of 8 done" means the milestone has 8 issues and 3 of them are closed. Every closed issue counts as done, also one closed as not planned. Pull requests in the milestone are not counted.
+- The numbers are GitHub's own totals for the milestone, read at most once every two minutes.
+- A milestone has a line only while a card on the board is on one of its issues. When the last of those cards goes, so does the line. An issue in no milestone gives no line.
+- When the lines come from more than one repository, each line starts with its repository, such as `acme/shop · Checkout: 2. Pay by card · 3 of 8 done`, so two milestones with the same name never look alike.
+
+### When a card shows no issue number
+
+| Why | What to do |
+| --- | --- |
+| No prompt named an issue, and no open pull request from the session's branch closes one. | Name the issue in a prompt, such as "work on #1418", or open a pull request from the session's branch with `Fixes #1418` in its description. |
+| The number is not an issue in the session's repository: it is a pull request, a typo, or an issue in another repository. | Name the issue with a link, which carries its repository: `https://github.com/acme/shop/issues/1418`. |
+| The session's first three issue-like names were not issues, such as a color written `#333333` or a pull request number. The board stops looking after three. | Start a new session and name the issue in its first prompt. |
+| The pull request is closed or merged, comes from a fork, or closes only issues in another repository. | Name the issue in a prompt. |
+| The session started a moment ago. | Wait a few minutes. |
+| The hub's `gh` login cannot read that repository. | Sign `gh` in on the hub with an account that can read it. |
+| The session runs on another machine whose collector is 0.4.2 or older. Such a collector does not send what the prompts named, so only the pull request rule works. | Update VitalAIze on that machine. |
 
 ## Needs you
 

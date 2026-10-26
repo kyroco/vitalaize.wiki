@@ -33,6 +33,10 @@ Two things get no card, because nobody is running them:
 
 From 0.5.0, a card shows the GitHub issue its session is working on, such as `#1418`. When the issue is in a different repository from the one the session works in, the card names that repository too, such as `acme/shop#1418`.
 
+<img src="images/agents-issue-milestones.png" alt="The Agents tab: two milestone boxes above the session cards, each with a progress bar, how many issues are done and the agents on it; each card shows its issue number in its milestone's color" width="900">
+
+In the picture, the agents `cart-gift-cards` and `order-history` work on issues #1418 and #1431 in the milestone "Checkout: 1. Cart and gift cards", so their issue numbers share that box's blue. `pay-by-card` is on #1422 in "Checkout: 2. Pay by card", in violet, and needs you. `flaky-test` was given no issue, so it shows none.
+
 The board finds the issue from what someone told the session. The first of these that matches wins:
 
 1. **A prompt that names an issue.** The board looks in the session's prompts for an issue written the way people write one:

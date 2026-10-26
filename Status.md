@@ -2,9 +2,9 @@ What each release shipped, and what is being built now. This page matches our tr
 
 ## Being built now
 
-Step 3 of the [Roadmap](Roadmap), which will be 0.5.0: keep agents moving.
+Step 3 of the [Roadmap](Roadmap): keep agents moving.
 
-## 0.4.3: the issue each agent is on (October 26, 2026)
+## 0.5.0: the issue each agent is on (October 26, 2026)
 
 The latest release. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
 

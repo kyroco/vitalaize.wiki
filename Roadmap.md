@@ -1,6 +1,6 @@
 What we built last, what we are building now and what comes after, in the order we plan to build it. Each step is a group of changes that belong together. The plan lives in our tracker and can change; this page matches it as of October 6, 2026. To suggest something, post in [Ideas](https://github.com/kyroco/vitalaize/discussions/categories/ideas).
 
-Each step is a version: step 1 is 0.3.0, step 2 is 0.4.0, and so on. If we release before a step is finished, that release is a point release of the version before it, such as 0.3.1 or 0.3.2.
+A release that adds a feature gets the next minor version, such as 0.5.0. A release that only fixes things is a point release, such as 0.5.1. Steps 1 and 2 shipped as 0.3.0 and 0.4.0; the steps below get their version number when they ship.
 
 For what each release shipped, see [Status](Status).
 
@@ -24,7 +24,7 @@ This version is out. It replaces tokens per 1,000 lines with the numbers people 
 
 [Status](Status) lists what shipped.
 
-## 3. Version 0.5.0: keep agents moving (next)
+## 3. Keep agents moving (next)
 
 Turn the board from something you watch into something you act on.
 
@@ -34,7 +34,7 @@ Turn the board from something you watch into something you act on.
 - **Stuck sessions.** Flag sessions that look stuck.
 - **While you were away.** What agents did since you last looked.
 
-## 4. Version 0.6.0: team hub and code quality
+## 4. Team hub and code quality
 
 Make a shared hub useful for a team.
 
@@ -43,7 +43,7 @@ Make a shared hub useful for a team.
 - **More coding agents.** Gemini CLI and Cursor, besides Claude Code and Codex.
 - **Leader Board.** A score that rewards good work with agents. It comes last, since it needs the per-person view, code quality, cost per merged pull request and response time first.
 
-## 5. Version 0.7.0: advice from your own sessions
+## 5. Advice from your own sessions
 
 Use the numbers from the earlier steps to say what to change, not only what happened.
 
@@ -54,7 +54,7 @@ Use the numbers from the earlier steps to say what to change, not only what happ
 
 These come last because they rest on cost per merged pull request, response time and CI minutes.
 
-## 6. Version 0.8.0: components, so anyone can add a tab
+## 6. Components, so anyone can add a tab
 
 Today the board's tabs are fixed: Agents, Git and New Relic. A component is a folder with a short description of a tab and a small program, in any language, that fetches the data for it. The hub finds the folder and shows it as a tab, so you can add a tool we do not support without touching VitalAIze's code.
 

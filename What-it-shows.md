@@ -31,7 +31,7 @@ Two things get no card, because nobody is running them:
 
 ### The issue each card is on
 
-From 0.4.3, a card shows the GitHub issue its session is working on, such as `#1418`. When the issue is in a different repository from the one the session works in, the card names that repository too, such as `acme/shop#1418`.
+From 0.5.0, a card shows the GitHub issue its session is working on, such as `#1418`. When the issue is in a different repository from the one the session works in, the card names that repository too, such as `acme/shop#1418`.
 
 The board finds the issue from what someone told the session. The first of these that matches wins:
 
@@ -51,7 +51,7 @@ The board reads only what the hub's signed-in `gh` can read, and asks GitHub abo
 
 ### Milestones being worked
 
-From 0.4.3, above the cards, a block called **Milestones being worked** has one box for each milestone that a card's issue is in. Each box shows:
+From 0.5.0, above the cards, a block called **Milestones being worked** has one box for each milestone that a card's issue is in. Each box shows:
 
 - the milestone's repository, such as `acme/shop`, and its name, such as "Checkout: 2. Pay by card"
 - a progress bar, and "3 of 8 done", with how many are left and the percent done

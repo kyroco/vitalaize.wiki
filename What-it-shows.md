@@ -14,6 +14,8 @@ When you set a budget limit and pass it, a strip under the header says so on eve
 
 ## Agents tab
 
+With the archive on, the Agents tab has three views, as tabs along the top of its panel: **Live** (the cards, with how many there are), **Archive** and **Trends**. Beside them, the live counts: how many sessions need you, how many are working and how many are idle.
+
 One card per Claude Code or Codex session, on the machine that runs the board and on every machine connected to it, marked with that tool's icon and the repository it works in. Each card says whether the session is working (green), idle, or needs you (orange), plus the issue it is on, how full its context is, its model and effort, lines added and removed, its helper agents, and its cost (Claude) or tokens and plan use (Codex).
 
 A session on one of your other machines carries that machine's name. If the hub loses the link to a machine, its cards stay with their last status, marked stale with a dashed border, until the machine is back.
@@ -29,7 +31,7 @@ Two things get no card, because nobody is running them:
 
 ### The issue each card is on
 
-After 0.4.2, in the next release, a card shows the GitHub issue its session is working on, such as `#1418`. When the issue is in a different repository from the one the session works in, the card names that repository too, such as `acme/shop#1418`.
+From 0.4.3, a card shows the GitHub issue its session is working on, such as `#1418`. When the issue is in a different repository from the one the session works in, the card names that repository too, such as `acme/shop#1418`.
 
 The board finds the issue from what someone told the session. The first of these that matches wins:
 
@@ -47,16 +49,23 @@ The board finds the issue from what someone told the session. The first of these
 
 The board reads only what the hub's signed-in `gh` can read, and asks GitHub about each issue and each branch at most once every two minutes. A new session's number can take a few minutes to show.
 
-### Milestone lines
+### Milestones being worked
 
-Above the cards, the Agents tab shows one line for each milestone that a card's issue is in, such as:
+From 0.4.3, above the cards, a block called **Milestones being worked** has one box for each milestone that a card's issue is in. Each box shows:
 
-> Checkout: 2. Pay by card · 3 of 8 done
+- the milestone's repository, such as `acme/shop`, and its name, such as "Checkout: 2. Pay by card"
+- a progress bar, and "3 of 8 done", with how many are left and the percent done
+- the agents on it, each as its issue number and its session's name; when there are more than fit, the box names one or two and says "+2 more"
+
+What the numbers mean:
 
 - "3 of 8 done" means the milestone has 8 issues and 3 of them are closed. Every closed issue counts as done, also one closed as not planned. Pull requests in the milestone are not counted.
+- The percent rounds down, so a box reads 100% only when every issue is done. A bar shows a sliver as soon as one issue is done.
 - The numbers are GitHub's own totals for the milestone, read at most once every two minutes.
-- A milestone has a line only while a card on the board is on one of its issues. When the last of those cards goes, so does the line. An issue in no milestone gives no line.
-- When the lines come from more than one repository, each line starts with its repository, such as `acme/shop · Checkout: 2. Pay by card · 3 of 8 done`, so two milestones with the same name never look alike.
+
+Each shown milestone has its own color, on its box, its bar and its agents. The cards of those agents show their issue number in the same color, so you can tell at a glance which card belongs to which milestone. There are four colors; with more than four milestones, they repeat in order. A card whose issue is in no shown milestone shows a plain number.
+
+A milestone has a box only while a card on the board is on one of its issues. When the last of those cards goes, so does the box. An issue in no milestone gives no box. With more milestones, boxes sit more to a row, up to four, so the cards keep their room.
 
 ### When a card shows no issue number
 

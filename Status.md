@@ -1,12 +1,23 @@
-What each release shipped, and what is being built now. This page matches our tracker as of October 6, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
+What each release shipped, and what is being built now. This page matches our tracker as of October 26, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
 ## Being built now
 
 Step 3 of the [Roadmap](Roadmap), which will be 0.5.0: keep agents moving.
 
-## 0.4.1: a fix for upgrades (October 6, 2026)
+## 0.4.3: the issue each agent is on (October 26, 2026)
 
 The latest release. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+
+- **The issue on each card.** Each card on the Agents tab shows the GitHub issue its session is working on, found in the first prompt that names one, or from an open pull request from the session's branch. See [What it shows](What-it-shows#the-issue-each-card-is-on).
+- **Milestones being worked.** Above the cards, one box for each milestone those issues are in, with a progress bar, how many of its issues are done, and the agents on it, each milestone in its own color. See [What it shows](What-it-shows#milestones-being-worked).
+- **Real tabs.** Live, Archive and Trends are tabs along the top of the Agents panel, with the need you, working and idle counts beside them.
+- **Security updates.** Bandit 1.14.0 and plug_crypto 2.2.1 fix three published advisories.
+
+## 0.4.2: approval by code (October 9, 2026)
+
+- **Approval by code.** With **Other devices need approval** turned on, a new device shows a six-digit code that you approve in the board's mailbox, in place of the board password. The Mac that runs the board never needs one.
+
+## 0.4.1: a fix for upgrades (October 6, 2026)
 
 - **The board restarts when you install over it.** Installing a new version over a running board used to leave the old version running with its files replaced, so it showed bare text until it was restarted. The installer now restarts a running board or collector itself, also on an install from the command line.
 

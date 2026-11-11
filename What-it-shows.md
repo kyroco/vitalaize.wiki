@@ -53,6 +53,22 @@ The board finds the issue from what someone told the session. The first of these
 
 The board reads only what the hub's signed-in `gh` can read, and asks GitHub about each issue and each branch at most once every two minutes. A new session's number can take a few minutes to show.
 
+#### Linear issues
+
+From 0.6.0, with a Linear API key set (see [Settings](Settings#linear)), a card can show a Linear issue the same way, by its own id, such as `VIT-41`. The first of these that matches wins:
+
+1. **A prompt that names a Linear issue.** The board looks for one written as:
+   - `VIT-41`, in capitals, as Linear writes it
+   - a link to the issue, such as `https://linear.app/acme/issue/VIT-41/add-gift-cards`
+
+   Many plain words look the same, such as `UTF-8` or `SHA-256`. The board keeps the first twelve of that kind a session writes, drops the ones whose letters are not a team in your Linear workspace, and asks Linear about the first three that are left. The first one that is an issue wins.
+2. **The session's branch.** If no prompt names an issue, the board asks Linear which issue goes with the branch the session is on. Linear knows this for a branch made from its "Copy git branch name", such as `robert/vit-41-add-gift-cards`. The branches `main` and `master` are never asked about.
+3. **Neither.** The card shows no issue.
+
+A session's prompts are read in the order they were written, GitHub and Linear together, so the first issue named wins whichever of the two it is in. For a session on another machine, the GitHub ones it named are tried before the Linear ones. When no prompt names one, an open pull request on GitHub is tried before the branch in Linear.
+
+The board asks Linear about each issue and each branch at most once every two minutes. When Linear cannot be reached, a card keeps the issue it showed before. A card whose prompt named a Linear issue waits for Linear's answer: it never shows its branch's issue in the meantime.
+
 ### Milestones being worked
 
 From 0.5.0, above the cards, a block called **Milestones being worked** has one box for each milestone that a card's issue is in. Each box shows:
@@ -70,6 +86,22 @@ What the numbers mean:
 Each shown milestone has its own color, on its box, its bar and its agents. The cards of those agents show their issue number in the same color, so you can tell at a glance which card belongs to which milestone. There are four colors; with more than four milestones, they repeat in order. A card whose issue is in no shown milestone shows a plain number.
 
 A milestone has a box only while a card on the board is on one of its issues. When the last of those cards goes, so does the box. An issue in no milestone gives no box. With more milestones, boxes sit more to a row, up to four, so the cards keep their room.
+
+#### Linear milestones and projects
+
+From 0.6.0, a card on a Linear issue gets a box too:
+
+- **An issue in a milestone** gets a box for that milestone, with its project's name above the milestone's name, where a GitHub box shows the repository.
+- **An issue in a project but no milestone** gets a box for the whole project, with "Linear" above the project's name.
+- **An issue in no project** gets no box. Its card still shows its id.
+
+What the numbers mean for Linear:
+
+- "3 of 8 done" means 8 issues count and 3 of them are in a status Linear calls completed. Canceled issues and duplicates are left out of both numbers.
+- The board counts them from each issue's kind of status, read at most once every two minutes. It never reads an issue's title or text.
+- A milestone or project with more than 1,000 issues that count shows no box.
+
+Linear's boxes come after GitHub's. A project's milestones sit side by side, in the order of their names.
 
 ### When a card shows no issue number
 

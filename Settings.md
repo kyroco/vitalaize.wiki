@@ -201,6 +201,17 @@ Off until you name read-only AWS profiles for prod and dev (`builds.dev_profile`
 | `archive.github_poll_seconds` | `300` | How often to save GitHub runs, jobs and merged pull requests. Once a day it also reads whether each repository is public and its default branch. | |
 | `archive.github_jobs_per_round` | `100` | At most this many runs get their jobs saved each round (one GitHub call each, or one per 100 jobs for a bigger run). Every attempt's jobs are saved. | |
 
+### Linear
+
+From 0.6.0. Shows the Linear issue, milestone and project each agent is on, on the Agents tab. It is off until a key is set, and the board only reads from Linear. See [What it shows](What-it-shows#linear-issues).
+
+| Setting | Default | What it does | Page |
+| -- | -- | -- | -- |
+| Linear API key | none | Type a personal API key (it starts with `lin_api_`), made in Linear under Settings, Security and access. Read access is all it needs. It is kept the way the New Relic key is: in your login keychain on a Mac, and in `keys/linear` beside the database on Linux, a file only your user can read; never in `settings.json`. Type a new one to replace it; empty the field (`-` in `vitalaize setup`) to remove it. A typed key wins over the 1Password address below. | page |
+| `linear.api_key_ref` | `nil` | Or where the key lives in 1Password, like `"op://Private/Linear/credential"`, read with 1Password's `op` command. Used only when no key is typed. Only an `op://` address counts: anything else there is ignored. The key is read again whenever either changes, with no restart, and kept in memory only. | page |
+
+The Mac app's first-run setup does not ask for the Linear key. Add it afterwards in Settings.
+
 ### New Relic
 
 The New Relic tab, read through its NerdGraph API. The checks are set in `settings.exs` only, so the tab is empty until you write `new_relic.checks` there.

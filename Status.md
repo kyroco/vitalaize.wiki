@@ -1,12 +1,19 @@
-What each release shipped, and what is being built now. This page matches our tracker as of October 26, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
+What each release shipped, and what is being built now. This page matches our tracker as of November 11, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
 ## Being built now
 
 Step 3 of the [Roadmap](Roadmap): keep agents moving.
 
-## 0.5.0: the issue each agent is on (October 26, 2026)
+## 0.6.0: Linear on the Agents tab (November 11, 2026)
 
 The latest release. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+
+- **Linear issues on each card.** If you track work in Linear, each card on the Agents tab shows the Linear issue its session is working on, such as `VIT-41`, found in the first prompt that names one, or from the session's branch. See [What it shows](What-it-shows#linear-issues).
+- **Linear milestones and projects.** Above the cards, a box shows that issue's milestone, with its project's name above it, or the whole project when the issue is in no milestone. See [What it shows](What-it-shows#linear-milestones-and-projects).
+- **Off until you add a key.** Add a Linear API key in Settings, or give where it is in 1Password. The board only reads from Linear. See [Settings](Settings#linear).
+- **Security updates.** Bandit 1.14.1, Cowboy 2.21.0, cowlib 2.22.0, grpc_server 1.0.6 and phoenix_html 4.4.0 fix five published advisories.
+
+## 0.5.0: the issue each agent is on (October 26, 2026)
 
 - **The issue on each card.** Each card on the Agents tab shows the GitHub issue its session is working on, found in the first prompt that names one, or from an open pull request from the session's branch. See [What it shows](What-it-shows#the-issue-each-card-is-on).
 - **Milestones being worked.** Above the cards, one box for each milestone those issues are in, with a progress bar, how many of its issues are done, and the agents on it, each milestone in its own color. See [What it shows](What-it-shows#milestones-being-worked).

@@ -121,7 +121,7 @@ From 0.7.0, the Floor tab shows the same sessions as the Agents tab, drawn as li
 
 <img src="images/floor-tab.gif" alt="The Floor tab moving: sessions at their desks, idle ones playing ping pong and chatting, the foreman in a hard hat" width="900">
 
-[Watch it as a video (MP4)](images/floor-tab.mp4)
+[Download it as a sharper video (MP4, 14 seconds)](images/floor-tab.mp4)
 
 What each person is doing comes from its session:
 

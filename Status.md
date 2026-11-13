@@ -1,12 +1,19 @@
-What each release shipped, and what is being built now. This page matches our tracker as of November 11, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
+What each release shipped, and what is being built now. This page matches our tracker as of November 13, 2026. Downloads are on the [releases page](https://github.com/kyroco/vitalaize/releases). For what comes after, see the [Roadmap](Roadmap).
 
 ## Being built now
 
 Step 3 of the [Roadmap](Roadmap): keep agents moving.
 
-## 0.6.0: Linear on the Agents tab (November 11, 2026)
+## 0.7.0: the Floor tab (November 13, 2026)
 
 The latest release. To install it or to upgrade, follow the [README](https://github.com/kyroco/vitalaize#readme); what it does not do yet is on [Known limits](Known-limits).
+
+- **The Floor tab.** Every session drawn as a little person in an office, between the Agents and Git tabs. A session that needs you walks to you with a red "!" and gets louder the longer it waits; working sessions sit at their desks; forgotten ones fall asleep; ones ready to archive sit by a campfire. See [What it shows](What-it-shows#floor-tab).
+- **Foremen.** A session with "foreman" in its name or its folder's name wears a hard hat and does the rounds of its crew.
+- **Tap anyone to talk.** A box says what the session is doing and what it asked, and on the board's own Mac an **Open session** button opens it in the Claude app.
+- **Security updates.** grpc_server 1.1.0 and grpc_core 1.1.0 fix five published advisories.
+
+## 0.6.0: Linear on the Agents tab (November 11, 2026)
 
 - **Linear issues on each card.** If you track work in Linear, each card on the Agents tab shows the Linear issue its session is working on, such as `VIT-41`, found in the first prompt that names one, or from the session's branch. See [What it shows](What-it-shows#linear-issues).
 - **Linear milestones and projects.** Above the cards, a box shows that issue's milestone, with its project's name above it, or the whole project when the issue is in no milestone. See [What it shows](What-it-shows#linear-milestones-and-projects).

@@ -1,4 +1,4 @@
-Across the top, always in view: a strip when you pass a budget limit, a status line for all your repositories, then the tabs (Agents, Git, and New Relic if you use it). The board turns from tab to tab on its own; tap a tab to pick one, and tap Pin to stay on it.
+Across the top, always in view: a strip when you pass a budget limit, a status line for all your repositories, then the tabs (Agents, Floor, Git, and New Relic if you use it). The board turns from tab to tab on its own; tap a tab to pick one, and tap Pin to stay on it.
 
 ## Status line
 
@@ -114,6 +114,39 @@ Linear's boxes come after GitHub's. A project's milestones sit side by side, in 
 | The session started a moment ago. | Wait a few minutes. |
 | The hub's `gh` login cannot read that repository. | Sign `gh` in on the hub with an account that can read it. |
 | The session runs on another machine whose collector is 0.4.2 or older. Such a collector does not send what the prompts named, so only the pull request rule works. | Update VitalAIze on that machine. |
+
+## Floor tab
+
+From 0.7.0, the Floor tab shows the same sessions as the Agents tab, drawn as little people in an office. It is there to be read from across the room: who needs you comes to you, who works sits at a desk, and who you forgot is asleep.
+
+<img src="images/floor-tab.gif" alt="The Floor tab moving: sessions at their desks, idle ones playing ping pong and chatting, the foreman in a hard hat" width="900">
+
+[Watch it as a video (MP4)](images/floor-tab.mp4)
+
+What each person is doing comes from its session:
+
+| The session | On the floor |
+| --- | --- |
+| Needs you | Leaves its desk and walks to you with a red "!" over its head, and its question in a red bubble. The longer it waits, the louder it gets: it waves after 2 minutes, laps around you with a bullhorn after 10, and holds up a picket sign after 30. |
+| Working | Sits at its desk and types, with what it is working on in a bubble now and then. Helper agents run around its desk. Past the long-running limit in Settings, its laptop catches fire. |
+| Idle, less than a day | Wanders: the coffee, the water cooler, the couch, ping pong, small talk. |
+| Idle, 1 to 7 days | Asleep at its desk, with more cobwebs the longer it sleeps. |
+| Idle, 7 days or more | Sits by the campfire outside with its bag packed, ready to be archived. |
+| On a machine that went quiet | Drawn as a ghost. |
+
+Everyone in the same repository sits on the same rug, with the repository's name under it. A session with no repository joins its project folder's rug.
+
+A session with the word "foreman" in its name or its folder's name is a **foreman**: it wears a hard hat and a vest and does the rounds of its crew's desks, waking up anyone asleep. Claude Code does not say which session started which, so the name is all the board goes on. A foreman who needs you wears a siren, and its crew stops typing to stare at you.
+
+The sign on the wall says how many need you, and the light beside it flashes red while any do. Codex sessions are drawn as robots.
+
+Tap anyone to see what they are doing and what they asked. On the Mac that runs the board, the box has an **Open session** button that opens the session in the Claude app. It shows only for a session the Claude desktop app started; a session started in a terminal has none.
+
+<img src="images/floor-talk-ipad.png" alt="The Floor tab on an iPad, with the box for a worker that needs you: its name, its repository and issue, how long it has waited, and its question" width="700">
+
+Tap the floor to walk yourself over, or use the W, A, S and D keys. Add `?floor=demo` to the board's address to see a made-up cast with one of every behavior.
+
+The rest is for fun and says nothing about a session: small talk, people shouting, lunch outside as a group, ping pong with the players taking turns, a cat, paper planes, and a water cooler that runs dry until someone brings a new bottle. A session that starts needing you drops all of it at once and comes to you.
 
 ## Needs you
 

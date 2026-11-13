@@ -56,7 +56,7 @@ These come last because they rest on cost per merged pull request, response time
 
 ## 6. Components, so anyone can add a tab
 
-Today the board's tabs are fixed: Agents, Git and New Relic. A component is a folder with a short description of a tab and a small program, in any language, that fetches the data for it. The hub finds the folder and shows it as a tab, so you can add a tool we do not support without touching VitalAIze's code.
+Today the board's tabs are fixed: Agents, Floor, Git and New Relic. A component is a folder with a short description of a tab and a small program, in any language, that fetches the data for it. The hub finds the folder and shows it as a tab, so you can add a tool we do not support without touching VitalAIze's code.
 
 - **The hub runs a component** from its folder and shows it as a tab.
 - **Settings for a component.** Turn one on and give it its settings and secrets, in the app and in `vitalaize setup`.

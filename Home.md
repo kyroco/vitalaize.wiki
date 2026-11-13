@@ -10,7 +10,7 @@ To install it, follow the [README](https://github.com/kyroco/vitalaize#readme). 
 
 | Page | What it covers |
 | -- | -- |
-| [What it shows](What-it-shows) | Each part of the board: the status line, the Agents and Git tabs, Archive, Trends |
+| [What it shows](What-it-shows) | Each part of the board: the status line, the Agents, Floor and Git tabs, Archive, Trends |
 | [How it works](How-it-works) | The hub and its collectors, what crosses your network and what never does, where data lives, and how an alert travels, with diagrams |
 | [Connecting other machines](Connecting-other-machines) | Seeing your other Macs and Linux machines on one board: pairing by code, the mailbox, and the connected machines list |
 | [Settings](Settings) | Every setting in `settings.exs`: what it does and its default |

@@ -52,3 +52,8 @@ What VitalAIze does not do yet, and where it can be wrong. This page describes v
 ## New Relic
 
 - **The checks are set in `settings.exs` only.** The app and `vitalaize setup` have no place for them yet, so the New Relic tab stays empty until you write `new_relic.checks` in the file. See [Settings](Settings#new-relic).
+
+## Floor tab
+
+- **A foreman is known only by its name.** Claude Code does not say which session started which, so a session is a foreman when the word "foreman" is in its name or its folder's name. A foreman named otherwise is drawn as a worker.
+- **Open session works only on the board's own Mac,** and only for a session the Claude desktop app started. It reads the app's own files to find the session, so a session started in a terminal, or one on another machine, has no button. Those files are not documented by Anthropic and could change.
